@@ -1,0 +1,15 @@
+{%- comment -%}Builds an "On this page" list from the h2 ids kramdown generates.{%- endcomment -%}
+{%- assign toc_parts = include.html | split: '<h2 id="' -%}
+{%- if toc_parts.size > 2 -%}
+<nav class="on-this-page" aria-labelledby="toc-title">
+  <p id="toc-title" class="on-this-page__title">On this page</p>
+  <ol>
+  {%- for part in toc_parts offset: 1 -%}
+    {%- assign toc_id = part | split: '"' | first -%}
+    {%- assign toc_skip = toc_id | size | plus: 2 -%}
+    {%- assign toc_text = part | split: '</h2>' | first | slice: toc_skip, 400 | strip_html | strip -%}
+    <li><a href="#{{ toc_id }}">{{ toc_text }}</a></li>
+  {%- endfor -%}
+  </ol>
+</nav>
+{%- endif -%}

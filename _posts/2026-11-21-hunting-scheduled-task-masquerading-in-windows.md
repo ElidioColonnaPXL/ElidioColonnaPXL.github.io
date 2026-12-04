@@ -5,6 +5,7 @@ description: "One missing letter exposed a lookalike Windows task. I used Elasti
 card_description: "One missing letter gave away a lookalike Windows task. I followed the trail in Elastic."
 date: 2026-11-21
 category: "Incident analysis"
+ships: [ES|QL hunts]
 tags: [Windows, Threat Hunting, Scheduled Tasks, Elastic, DFIR]
 permalink: /articles/hunting-scheduled-task-masquerading-in-windows/
 thumbnail: /assets/images/windows-task-masquerading/windows-task-masquerading-after-hours.webp

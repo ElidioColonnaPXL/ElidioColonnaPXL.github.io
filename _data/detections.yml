@@ -1,0 +1,32 @@
+# Downloadable detections and notebooks, shown on the homepage and at the end of
+# the article they came from. `post` is the article's permalink.
+- file: keydis-string-cluster.yar
+  path: /assets/downloads/keydis/keydis-string-cluster.yar
+  kind: YARA
+  what: Static triage strings for the examined KeyDis build.
+  post: /articles/keydis/
+- file: discord-dns-user-directory.yml
+  path: /assets/downloads/keydis/discord-dns-user-directory.yml
+  kind: Sigma
+  what: Discord DNS query from a download or temporary directory.
+  post: /articles/keydis/
+- file: discord-dns-user-directory.spl
+  path: /assets/downloads/keydis/discord-dns-user-directory.spl
+  kind: SPL
+  what: The same Discord DNS logic as a Splunk search.
+  post: /articles/keydis/
+- file: tsmsisrv-image-load.yml
+  path: /assets/downloads/tracking-winnti/tsmsisrv-image-load.yml
+  kind: Sigma
+  what: TSMSISrv DLL loaded by svchost, flagged for investigation.
+  post: /articles/tracking-winnti/
+- file: winnti-string-cluster.yar
+  path: /assets/downloads/tracking-winnti/winnti-string-cluster.yar
+  kind: YARA
+  what: Research triage for Winnti rootkit strings; not an attribution rule.
+  post: /articles/tracking-winnti/
+- file: network-anomaly-detection.ipynb
+  path: /assets/downloads/network-anomaly-detection/network-anomaly-detection.ipynb
+  kind: Notebook
+  what: The full Random Forest workflow, ready to rerun.
+  post: /articles/network-anomaly-detection/

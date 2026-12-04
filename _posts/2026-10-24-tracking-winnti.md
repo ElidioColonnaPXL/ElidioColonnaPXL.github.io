@@ -4,6 +4,7 @@ title: "Tracking Winnti: From Threat Intelligence to Detection"
 description: "A visual investigation of Winnti, RevivalStone, related campaigns, and practical detection opportunities."
 date: 2026-10-24 12:00:00 +0200
 category: "Threat intelligence"
+ships: [YARA, Sigma]
 tags: [APT41, Winnti, RevivalStone, MITRE ATT&CK, Detection Engineering]
 permalink: /articles/tracking-winnti/
 thumbnail: /assets/images/tracking-winnti/tracking-winnti-apt41-homepage.webp

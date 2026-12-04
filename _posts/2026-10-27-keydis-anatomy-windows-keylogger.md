@@ -5,6 +5,7 @@ description: "Following a Windows keylogger from hidden API calls and keyboard c
 card_description: "Follow hidden API calls and keyboard capture to encrypted Discord exfiltration, then turn the evidence into detection ideas."
 date: 2026-10-27 08:00:00 +0100
 category: "Malware analysis"
+ships: [YARA, Sigma, SPL]
 tags: [KeyDis, Reverse Engineering, Keylogging, Discord, Detection Engineering]
 permalink: /articles/keydis/
 thumbnail: /assets/images/keydis/keydis-keypresses-to-discord-homepage.webp
