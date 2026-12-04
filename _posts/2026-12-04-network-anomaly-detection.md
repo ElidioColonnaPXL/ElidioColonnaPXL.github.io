@@ -1,14 +1,14 @@
 ---
 layout: post
-title: "Network Anomaly Detection : From Network Traffic to Intrusion Predictions"
+title: "Network Anomaly Detection"
 description: "Follow a network connection through a Random Forest and see how a high test score can hide missed intrusions."
 card_description: "A Random Forest reached 99.53% test accuracy and still classified half of the privilege-escalation examples as normal traffic."
 date: 2026-12-04 00:00:00 +0100
 category: "Detection engineering"
 tags: [Machine Learning, Random Forest, NSL-KDD, Network Security, Detection Engineering]
 permalink: /articles/network-anomaly-detection/
-thumbnail: /assets/images/network-anomaly-detection/network-anomaly-cover.webp
-thumbnail_alt: "Monochrome line illustration connecting network devices, three decision trees, and a magnifying glass with an alert symbol"
+thumbnail: /assets/images/network-anomaly-detection/traffic-classifier-cover.webp
+thumbnail_alt: "Blue network traffic lines enter a decision tree and branch toward a checkmark and an alert symbol"
 ---
 
 ## How it works
