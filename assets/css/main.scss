@@ -38,3 +38,4 @@ $base0f: #963b56;
 @import "minimal-mistakes/skins/{{ site.minimal_mistakes_skin | default: 'mint' }}";
 @import "minimal-mistakes";
 @import "guarded-kernel";
+@import "home-styles";

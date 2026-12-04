@@ -5,6 +5,7 @@
   because this site's navigation marks the current page with aria-current.
 {% endcomment %}
 {%- assign locale = page.locale | default: layout.locale | default: site.locale %}
+{%- assign home_style = site.home_style | default: 'paper' %}
 <!doctype html>
 {% include copyright.html %}
 <html lang="{{ locale | replace: '_', '-' | default: 'en' }}" class="no-js" dir="{{ page.direction | default: layout.direction | default: site.direction | default: 'ltr' }}">
@@ -12,7 +13,7 @@
     {% include head.html locale=locale %}
     {% include head/custom.html %}
   </head>
-  <body class="layout--{{ page.layout | default: layout.layout }}{% if page.classes or layout.classes %}{{ page.classes | default: layout.classes | join: ' ' | prepend: ' ' }}{% endif %}">
+  <body class="layout--{{ page.layout | default: layout.layout }}{% if page.layout == 'home' %} home-style--{{ home_style | escape }}{% endif %}{% if page.classes or layout.classes %}{{ page.classes | default: layout.classes | join: ' ' | prepend: ' ' }}{% endif %}">
     {% include_cached skip-links.html locale=locale %}
     {% include_cached masthead.html locale=locale active_url=page.url %}
     <div class="initial-content">
