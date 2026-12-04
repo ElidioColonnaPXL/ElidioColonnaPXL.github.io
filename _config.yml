@@ -16,8 +16,6 @@ highlighter: rouge
 permalink: /articles/:title/
 future: false
 show_drafts: false
-# Article preview layouts: split, title-first, compact
-post_style: split
 
 plugins:
   - jekyll-remote-theme

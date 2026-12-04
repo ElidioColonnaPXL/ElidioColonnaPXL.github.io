@@ -11,7 +11,10 @@
   --surface: #16191c;
   --text: #edf0f2;
   --muted: #b7c0c6;
-  --accent: #9dc8b6;
+  --accent: #{$logo-green};
+  --accent-hover: var(--accent);
+  --selection-background: var(--accent);
+  --selection-text: var(--surface);
   --line: #393f45;
   --card-background: #262b30;
   --card-border: #424a52;
@@ -60,9 +63,7 @@
   }
 
   .site-nav a { padding-block: .45rem; }
-  .site-nav a span { display: inline; color: var(--muted); }
-
-  ::selection { background: #59756a; color: #fff; }
+  .site-nav a span { display: inline; }
 
   @media (max-width: 900px) {
     .site-header { width: calc(100% - 3rem); }
@@ -84,7 +85,6 @@
   .card-body h2, .card-body h3 { letter-spacing: -.025em; }
   .command { color: var(--muted); font-family: var(--utility-font); }
   .home-footer { font-family: var(--charcoal-font); }
-  .author-link:hover, .home-footer a:hover { color: var(--text); }
 }
 
 @media print {
@@ -94,7 +94,8 @@
     --surface: #fff;
     --text: #222;
     --muted: #444;
-    --accent: #354e43;
+    --accent: #{$light-page-accent};
+    --accent-hover: #{$link-color-hover};
     --line: #ccc;
     --header-background: #fff;
     --card-background: #fff;

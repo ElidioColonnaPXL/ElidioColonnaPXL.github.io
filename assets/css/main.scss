@@ -6,9 +6,11 @@
 $background-color: #f5f7f4;
 $text-color: #25352c;
 $muted-text-color: #56655b;
-$primary-color: #277145;
-$link-color: #277145;
-$link-color-hover: #174d2e;
+$logo-green: #5ed8b3;
+$light-page-accent: mix(black, $logo-green, 53%);
+$primary-color: $light-page-accent;
+$link-color: $light-page-accent;
+$link-color-hover: darken($light-page-accent, 8%);
 $border-color: #d3ddd2;
 $footer-background-color: #edf2eb;
 $code-background-color: #eaf0e7;
