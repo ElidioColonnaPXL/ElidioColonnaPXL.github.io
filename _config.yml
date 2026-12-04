@@ -16,6 +16,8 @@ highlighter: rouge
 permalink: /articles/:title/
 future: false
 show_drafts: false
+# Homepage trial layouts: compact, title-first, thumbnail-list
+home_article_layout: compact
 
 plugins:
   - jekyll-remote-theme
