@@ -1,6 +1,7 @@
 ---
 layout: default
 ---
+{% assign topic = page.category | default: page.categories.first %}
 <main id="main" class="tgk-shell tgk-post" tabindex="-1">
 <article>
   <header class="page-header post-header">
@@ -9,7 +10,7 @@ layout: default
       <div class="post-intro">
         <div class="post-meta">
           <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%d %b %Y" }}</time>
-          {% if page.category %}<span>{{ page.category | escape }}</span>{% endif %}
+          {% if topic %}<span>{{ topic | escape }}</span>{% endif %}
         </div>
         <h1>{{ page.title | escape }}</h1>
         {% if page.description %}<p class="page-subtitle">{{ page.description | escape }}</p>{% endif %}

@@ -5,25 +5,28 @@
   font-display: swap;
 }
 
-.layout--home {
+:is(.layout--home, .layout--post) {
   color-scheme: dark;
   --bg: #1c1f23;
   --surface: #16191c;
   --text: #edf0f2;
   --muted: #b7c0c6;
-  --accent: #9dc8b6;
+  --accent: #{$logo-green};
+  --accent-hover: var(--accent);
+  --selection-background: var(--accent);
+  --selection-text: var(--surface);
   --line: #393f45;
   --card-background: #262b30;
   --card-border: #424a52;
   --card-shadow: rgba(0, 0, 0, .2);
   --header-background: #101214;
-  --home-font: "IBM Plex Sans", system-ui, sans-serif;
+  --charcoal-font: "IBM Plex Sans", system-ui, sans-serif;
   --utility-font: ui-monospace, "SFMono-Regular", Consolas, monospace;
   --notebook-margin: #1b1e22;
   --notebook-major-line: #343a40;
   --notebook-minor-line: #2a3036;
 
-  font-family: var(--home-font);
+  font-family: var(--charcoal-font);
 
   .tgk-masthead { background: var(--header-background); }
   .tgk-masthead::before, .tgk-masthead::after { display: none; }
@@ -60,19 +63,7 @@
   }
 
   .site-nav a { padding-block: .45rem; }
-  .site-nav a span { display: inline; color: var(--muted); }
-
-  .intro h1, .articles-section > h2, .card-body h2, .card-body h3 {
-    font-family: var(--home-font);
-    font-weight: 650;
-  }
-
-  .intro h1, .articles-section > h2 { letter-spacing: -.042em; }
-  .card-body h2, .card-body h3 { letter-spacing: -.025em; }
-  .command { color: var(--muted); font-family: var(--utility-font); }
-  .home-footer { font-family: var(--home-font); }
-  .author-link:hover, .home-footer a:hover { color: var(--text); }
-  ::selection { background: #59756a; color: #fff; }
+  .site-nav a span { display: inline; }
 
   @media (max-width: 900px) {
     .site-header { width: calc(100% - 3rem); }
@@ -84,14 +75,27 @@
   }
 }
 
+.layout--home {
+  .intro h1, .articles-section > h2, .card-body h2, .card-body h3 {
+    font-family: var(--charcoal-font);
+    font-weight: 650;
+  }
+
+  .intro h1, .articles-section > h2 { letter-spacing: -.042em; }
+  .card-body h2, .card-body h3 { letter-spacing: -.025em; }
+  .command { color: var(--muted); font-family: var(--utility-font); }
+  .home-footer { font-family: var(--charcoal-font); }
+}
+
 @media print {
-  .layout--home {
+  :is(.layout--home, .layout--post) {
     color-scheme: light;
     --bg: #fff;
     --surface: #fff;
     --text: #222;
     --muted: #444;
-    --accent: #354e43;
+    --accent: #{$light-page-accent};
+    --accent-hover: #{$link-color-hover};
     --line: #ccc;
     --header-background: #fff;
     --card-background: #fff;

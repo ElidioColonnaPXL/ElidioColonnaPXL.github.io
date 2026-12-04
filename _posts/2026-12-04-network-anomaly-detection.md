@@ -7,8 +7,8 @@ date: 2026-12-04 00:00:00 +0100
 category: "Detection engineering"
 tags: [Machine Learning, Random Forest, NSL-KDD, Network Security, Detection Engineering]
 permalink: /articles/network-anomaly-detection/
-thumbnail: /assets/images/network-anomaly-detection/traffic-classifier-cover.webp
-thumbnail_alt: "Blue network traffic lines enter a decision tree and branch toward a checkmark and an alert symbol"
+thumbnail: /assets/images/network-anomaly-detection/anomaly-map-cover.webp
+thumbnail_alt: "Three streams of mint-green network observations with one amber outlier marked outside the main cluster"
 ---
 
 ## How it works
