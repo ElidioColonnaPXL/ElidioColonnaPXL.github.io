@@ -1,26 +1,59 @@
 ---
 layout: default
 ---
-{% assign topic = page.category | default: page.categories.first %}
+{%- assign topic = page.category | default: page.categories.first -%}
+{%- assign downloads = site.data.detections | where: "post", page.url -%}
 <main id="main" class="tgk-shell tgk-post" tabindex="-1">
 <article>
-  <header class="page-header post-header">
-    <a class="back-link" href="{{ '/' | relative_url }}">← All articles</a>
-    <div class="post-hero{% if page.thumbnail %} post-hero--with-cover{% endif %}">
-      <div class="post-intro">
-        <div class="post-meta">
-          <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%d %b %Y" }}</time>
-          {% if topic %}<span>{{ topic | escape }}</span>{% endif %}
+  <header class="post-header{% if page.thumbnail %} post-header--with-cover{% endif %}">
+    <div class="post-intro">
+      <nav class="breadcrumb" aria-label="Breadcrumb"><a href="{{ '/#articles' | relative_url }}">~/articles</a>{% if topic %} <span aria-hidden="true">/</span> {{ topic | slugify }}{% endif %}</nav>
+      <p class="meta">{% if topic %}<span class="meta__topic">{{ topic | escape }}</span> · {% endif %}<time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%d %b %Y" }}</time> · {% include reading-time.html content=content %}</p>
+      <h1>{{ page.title | escape }}</h1>
+      {% if page.description %}<p class="page-subtitle">{{ page.description | escape }}</p>{% endif %}
+      <div class="post-byline">
+        <div class="byline">
+          <span class="avatar" aria-hidden="true">EC</span>
+          <span><strong>{{ site.author | escape }}</strong><br><span class="byline__role">Junior security analyst · Belgium</span></span>
         </div>
-        <h1>{{ page.title | escape }}</h1>
-        {% if page.description %}<p class="page-subtitle">{{ page.description | escape }}</p>{% endif %}
+        {%- if page.ships %}<div class="ships-line">Ships with {% include badges.html post=page link=true %}</div>{% endif %}
       </div>
-      {% if page.thumbnail %}
-        <img class="post-cover" src="{{ page.thumbnail | relative_url | escape }}" width="1600" height="900" alt="{{ page.thumbnail_alt | escape }}" decoding="async">
-      {% endif %}
     </div>
+    {%- if page.thumbnail %}
+    <img class="post-cover" src="{{ page.thumbnail | relative_url | escape }}" width="1600" height="900" alt="{{ page.thumbnail_alt | escape }}" decoding="async" fetchpriority="high">
+    {%- endif %}
   </header>
-  <div class="prose">{{ content }}</div>
-  <div class="post-end"><a class="text-link" href="{{ '/' | relative_url }}">← Back to articles</a></div>
+
+  <div class="post-body">
+    <aside class="post-aside">{% include toc.html html=content %}</aside>
+    <div class="post-main">
+      <div class="prose">{{ content }}</div>
+
+      {%- if downloads.size > 0 %}
+      <section id="detections" class="download-box" aria-labelledby="downloads-title">
+        <p class="download-box__eyebrow">Take it with you</p>
+        <h2 id="downloads-title">Detections from this investigation</h2>
+        <p>Test them in your own environment first; they target the examined sample or lab data.</p>
+        <ul>
+          {%- for d in downloads %}
+          <li>
+            <span><span class="download-box__file">{{ d.file }}</span><br><span class="download-box__what">{{ d.kind }} · {{ d.what }}</span></span>
+            <a class="button" href="{{ d.path | relative_url }}" download>Download</a>
+          </li>
+          {%- endfor %}
+        </ul>
+      </section>
+      {%- endif %}
+
+      {%- if page.tags.size > 0 %}{% include badges.html post=page tags=20 only_tags=true %}{% endif %}
+    </div>
+  </div>
+
+  {%- if page.previous or page.next %}
+  <nav class="post-pager" aria-label="More write-ups">
+    {%- if page.previous %}<a class="post-pager__link" href="{{ page.previous.url | relative_url }}"><span>← Older</span>{{ page.previous.title | escape }}</a>{% endif %}
+    {%- if page.next %}<a class="post-pager__link post-pager__link--next" href="{{ page.next.url | relative_url }}"><span>Newer →</span>{{ page.next.title | escape }}</a>{% endif %}
+  </nav>
+  {%- endif %}
 </article>
 </main>

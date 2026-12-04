@@ -1,0 +1,15 @@
+{%- comment -%}"Ships with" badges, then optional tags. Pass post=… and tags=true.{%- endcomment -%}
+{%- assign b_post = include.post -%}
+{%- if b_post.ships or include.tags -%}
+{%- assign b_ships = b_post.ships -%}{%- if include.only_tags -%}{%- assign b_ships = nil -%}{%- endif -%}
+<div class="badges">
+  {%- for item in b_ships -%}
+    {%- if include.link -%}<a class="badge badge--ships" href="#detections">{{ item | escape }}</a>{%- else -%}<span class="badge badge--ships">{{ item | escape }}</span>{%- endif -%}
+  {%- endfor -%}
+  {%- if include.tags -%}
+    {%- for tag in b_post.tags limit: include.tags -%}
+      <span class="badge badge--tag">#{{ tag | slugify }}</span>
+    {%- endfor -%}
+  {%- endif -%}
+</div>
+{%- endif -%}

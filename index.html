@@ -2,35 +2,108 @@
 layout: home
 description: "A personal blue-team blog about investigating incidents, understanding attacker behaviour, and building better detections."
 ---
-{% assign latest = site.posts.first %}
-<div class="home-hero">
-  <section class="intro" aria-labelledby="intro-title">
-    <p class="command" aria-hidden="true"><span class="prompt">~ $</span> cat README.md</p>
-    <p class="eyebrow">A blue-team field notebook</p>
-    <h1 id="intro-title">Investigate.<br>Understand.<br><span class="accent">Detect.</span></h1>
-    <p class="intro-copy">Every incident leaves a trail behind. I write about incident investigations, malware analysis, and threat research, and share detection ideas based on what I find.</p>
-    <a class="author-link" href="{{ '/about/' | relative_url }}">About the author</a>
-  </section>
-  {% if latest %}
-    {% include home-card.html post=latest featured=true %}
-  {% endif %}
-</div>
+{%- assign latest = site.posts.first -%}
+<section class="home-hero" aria-labelledby="intro-title">
+  <div class="intro">
+    <p class="command" aria-hidden="true"><span class="prompt">~ $</span> whoami</p>
+    <h1 id="intro-title">Every incident leaves a trail. These are the ones I followed.</h1>
+    <p class="intro-copy">Blue-team field notes: incident write-ups, malware teardowns and threat research, each ending in detection logic you can take into your own SIEM.</p>
+    <div class="byline">
+      <span class="avatar" aria-hidden="true">EC</span>
+      <span><strong>{{ site.author | escape }}</strong><br><span class="byline__role">Junior security analyst · Belgium</span></span>
+    </div>
+    <div class="actions">
+      <a class="button button--primary" href="#articles">Browse all write-ups</a>
+      <a class="button" href="#detections">Get the detections</a>
+    </div>
+  </div>
+  {%- if latest %}
+  {%- assign cover = latest.card_thumbnail | default: latest.thumbnail %}
+  {%- assign topic = latest.category | default: latest.categories.first %}
+  <article class="featured">
+    {%- if cover %}<img class="featured__cover" src="{{ cover | relative_url | escape }}" width="1600" height="900" alt="" decoding="async" fetchpriority="high">{% endif %}
+    <div class="featured__body">
+      <p class="meta"><span class="new-pill">New</span>{% if topic %}{{ topic | escape }} · {% endif %}<time datetime="{{ latest.date | date_to_xmlschema }}">{{ latest.date | date: "%d %b %Y" }}</time> · {% include reading-time.html content=latest.content %}</p>
+      <h2><a href="{{ latest.url | relative_url }}">{{ latest.title | escape }}</a></h2>
+      {%- assign blurb = latest.description | default: latest.card_description %}
+      {%- if blurb %}<p class="featured__desc">{{ blurb | escape }}</p>{% endif %}
+      {%- if latest.ships %}<div class="ships-line">Ships with {% include badges.html post=latest %}</div>{% endif %}
+    </div>
+  </article>
+  {%- endif %}
+</section>
 
-{% if site.posts.size > 1 %}
 <section id="articles" class="articles-section" aria-labelledby="articles-title">
-  <h2 id="articles-title">Earlier articles</h2>
-  <div class="article-grid">
-    {% for post in site.posts offset:1 %}
-      {% include home-card.html post=post %}
-    {% endfor %}
+  <div class="section-heading">
+    <div>
+      <p class="command" aria-hidden="true"><span class="prompt">~ $</span> ls ./articles --sort=date</p>
+      <h2 id="articles-title">All write-ups</h2>
+    </div>
+    {%- assign topics = site.posts | group_by: "category" %}
+    <div class="topic-filter" role="group" aria-label="Filter by topic" hidden>
+      <button type="button" class="chip" data-topic="all" aria-pressed="true">All <span>{{ site.posts | size }}</span></button>
+      {%- for group in topics %}
+      <button type="button" class="chip" data-topic="{{ group.name | slugify }}" aria-pressed="false">{{ group.name | escape }} <span>{{ group.size }}</span></button>
+      {%- endfor %}
+    </div>
+  </div>
+  {%- if site.posts.size > 0 %}
+  <ol class="post-list">
+    {%- for post in site.posts %}
+      {% include post-row.html post=post %}
+    {%- endfor %}
+  </ol>
+  {%- else %}
+  <p class="empty-state">No articles published yet.</p>
+  {%- endif %}
+</section>
+
+{%- if site.data.detections.size > 0 %}
+<section id="detections" class="detections-section" aria-labelledby="detections-title">
+  <p class="command" aria-hidden="true"><span class="prompt">~ $</span> ls ./detections</p>
+  <div class="section-heading section-heading--wrap">
+    <h2 id="detections-title">Detection library</h2>
+    <p>Rules and notebooks that came out of the write-ups. Each links back to the investigation that produced it.</p>
+  </div>
+  <ul class="detection-grid">
+    {%- for d in site.data.detections %}
+    {%- assign source = site.posts | where: "url", d.post | first %}
+    <li class="detection-card">
+      <div class="detection-card__head"><a class="detection-card__file" href="{{ d.path | relative_url }}" download>{{ d.file }}</a><span class="badge badge--ships">{{ d.kind }}</span></div>
+      <p>{{ d.what }}</p>
+      {%- if source %}<a class="detection-card__from" href="{{ source.url | relative_url }}">From: {{ source.title | split: ':' | first }}</a>{% endif %}
+    </li>
+    {%- endfor %}
+  </ul>
+</section>
+{%- endif %}
+
+<section class="home-panels" aria-label="About and subscribe">
+  <div class="panel">
+    <h2>About this notebook</h2>
+    <p>I'm Elidio, a junior security analyst in Belgium. I write to make sense of what I investigate: what happened, what the evidence shows, and what a defender can do with it.</p>
+    <p class="panel__links"><a href="{{ '/about/' | relative_url }}">More about me</a> <a href="https://github.com/{{ site.github_username }}">GitHub</a></p>
+  </div>
+  <div class="panel panel--accent">
+    <h2>Follow new write-ups</h2>
+    <p>Subscribe in any feed reader. No tracking, no newsletter.</p>
+    <a class="button button--primary" href="{{ '/feed.xml' | relative_url }}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 11a9 9 0 0 1 9 9"/><path d="M4 4a16 16 0 0 1 16 16"/><circle cx="5" cy="19" r="1"/></svg>RSS feed</a>
   </div>
 </section>
-{% elsif site.posts.size == 0 %}
-<div class="empty-state">
-  <span class="empty-marker" aria-hidden="true">[ ]</span>
-  <div>
-    <h2>No articles published yet.</h2>
-    <p>This notebook starts here. Future entries will cover incidents, detection ideas, and the people and techniques behind attacks.</p>
-  </div>
-</div>
-{% endif %}
+
+<script>
+(function () {
+  var filter = document.querySelector('.topic-filter');
+  if (!filter) return;
+  var chips = filter.querySelectorAll('.chip');
+  var rows = document.querySelectorAll('.post-row');
+  filter.hidden = false;
+  filter.addEventListener('click', function (event) {
+    var chip = event.target.closest('.chip');
+    if (!chip) return;
+    var topic = chip.dataset.topic;
+    chips.forEach(function (c) { c.setAttribute('aria-pressed', String(c === chip)); });
+    rows.forEach(function (row) { row.hidden = topic !== 'all' && row.dataset.topic !== topic; });
+  });
+}());
+</script>

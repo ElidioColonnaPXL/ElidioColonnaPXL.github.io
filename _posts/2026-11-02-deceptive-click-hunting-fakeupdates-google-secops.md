@@ -5,6 +5,7 @@ description: "A Google SecOps investigation from a fake Chrome update and JavaSc
 card_description: "A fake Chrome update leads through JavaScript execution, a Kerberos ticket request, service-account activity, and an archive on a file server."
 date: 2026-11-02 10:00:00 +0100
 category: "Incident analysis"
+ships: [YARA-L]
 tags: [FAKEUPDATES, Google SecOps, Threat Hunting, YARA-L, Detection Engineering]
 permalink: /articles/deceptive-click-fakeupdates/
 thumbnail: /assets/images/deceptive-click/deceptive-click-wide-homepage.webp

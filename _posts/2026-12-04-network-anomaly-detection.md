@@ -5,6 +5,7 @@ description: "Follow a network connection through a Random Forest and see how a 
 card_description: "A Random Forest reached 99.53% test accuracy and still classified half of the privilege-escalation examples as normal traffic."
 date: 2026-12-04 00:00:00 +0100
 category: "Detection engineering"
+ships: [Jupyter notebook]
 tags: [Machine Learning, Random Forest, NSL-KDD, Network Security, Detection Engineering]
 permalink: /articles/network-anomaly-detection/
 thumbnail: /assets/images/network-anomaly-detection/anomaly-map-cover.webp

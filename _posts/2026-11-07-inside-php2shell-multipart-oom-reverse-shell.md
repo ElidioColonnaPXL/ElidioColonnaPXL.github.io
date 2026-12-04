@@ -5,6 +5,7 @@ description: "PHP2Shell attack: Apache worker saturation, multipart memory exhau
 card_description: "Apache worker saturation, multipart memory exhaustion, a PHPSESSID heap leak, and a www-data reverse shell."
 date: 2026-11-07 
 category: "Incident analysis"
+ships: [Sigma draft]
 tags: [PHP2Shell, PHP, CVE-2026-109618, CVE-2026-109619, DFIR]
 permalink: /articles/inside-php2shell-multipart-oom-reverse-shell/
 thumbnail: /assets/images/php2shell/php2shell-php-to-bash-homepage.webp
