@@ -3,7 +3,7 @@
 {% assign topic = entry.category | default: entry.categories.first %}
 {% assign heading = 'h3' %}
 {% if include.featured %}{% assign heading = 'h2' %}{% endif %}
-<article class="article-card{% if cover %} article-card--with-cover{% endif %}">
+<article class="article-card">
   {% if cover %}
     {% assign cover_url = cover | relative_url | escape %}
     <div class="card-cover" aria-hidden="true" style="--cover: url('{{ cover_url }}')">
@@ -16,10 +16,5 @@
       {% if topic %}<span>{{ topic | escape }}</span>{% endif %}
       <time datetime="{{ entry.date | date_to_xmlschema }}">{{ entry.date | date: "%d %b %Y" }}</time>
     </div>
-    {% if include.featured %}
-      {% if site.home_article_layout == 'title-first' or site.home_article_layout == 'thumbnail-list' %}
-        <p>{{ entry.card_description | default: entry.description | default: entry.excerpt | strip_html | strip | escape }}</p>
-      {% endif %}
-    {% endif %}
   </div>
 </article>

@@ -5,42 +5,33 @@
   font-display: swap;
 }
 
-@font-face {
-  font-family: "Inter";
-  src: url("../fonts/inter.woff2") format("woff2");
-  font-weight: 400 700;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: "Source Serif 4";
-  src: url("../fonts/source-serif-4.woff2") format("woff2");
-  font-weight: 400 700;
-  font-display: swap;
-}
-
 .layout--home {
-  --bg: #f5f1e8;
-  --surface: #faf8f3;
-  --text: #2a2b27;
-  --muted: #565952;
-  --accent: #4a6246;
-  --line: #d7d1c5;
-  --card-background: #fff;
-  --card-border: #d5cdbf;
-  --card-shadow: rgba(57, 48, 34, .07);
-  --header-background: var(--surface);
+  color-scheme: dark;
+  --bg: #1c1f23;
+  --surface: #16191c;
+  --text: #edf0f2;
+  --muted: #b7c0c6;
+  --accent: #9dc8b6;
+  --line: #393f45;
+  --card-background: #262b30;
+  --card-border: #424a52;
+  --card-shadow: rgba(0, 0, 0, .2);
+  --header-background: #101214;
   --home-font: "IBM Plex Sans", system-ui, sans-serif;
-  --display-font: "Source Serif 4", Georgia, serif;
-  --utility-font: var(--home-font);
+  --utility-font: ui-monospace, "SFMono-Regular", Consolas, monospace;
+  --notebook-margin: #1b1e22;
+  --notebook-major-line: #343a40;
+  --notebook-minor-line: #2a3036;
 
   font-family: var(--home-font);
 
   .tgk-masthead { background: var(--header-background); }
+  .tgk-masthead::before, .tgk-masthead::after { display: none; }
   .page__footer { background: var(--surface); }
 
   .site-header {
-    flex-wrap: nowrap;
+    flex-flow: column nowrap;
+    align-items: flex-start;
     width: 86%;
     max-width: 80rem;
     min-height: 0;
@@ -58,30 +49,30 @@
     height: 4.1rem;
   }
 
+  .brand-logo { filter: saturate(.5); }
+
   .site-nav {
-    width: auto;
+    width: 100%;
     gap: 1.65rem;
+    padding-top: .2rem;
+    border-top: 1px solid var(--line);
     font: .9rem/1.5 var(--utility-font);
   }
 
   .site-nav a { padding-block: .45rem; }
-  .site-nav span { display: none; }
+  .site-nav a span { display: inline; color: var(--muted); }
 
-  .intro h1, .articles-section > h2 {
-    font-family: var(--display-font);
-    font-weight: 650;
-    letter-spacing: -.042em;
-  }
-
-  .card-body h2, .card-body h3 {
+  .intro h1, .articles-section > h2, .card-body h2, .card-body h3 {
     font-family: var(--home-font);
     font-weight: 650;
-    letter-spacing: -.025em;
   }
 
-  .command { font-family: var(--utility-font); }
+  .intro h1, .articles-section > h2 { letter-spacing: -.042em; }
+  .card-body h2, .card-body h3 { letter-spacing: -.025em; }
+  .command { color: var(--muted); font-family: var(--utility-font); }
   .home-footer { font-family: var(--home-font); }
   .author-link:hover, .home-footer a:hover { color: var(--text); }
+  ::selection { background: #59756a; color: #fff; }
 
   @media (max-width: 900px) {
     .site-header { width: calc(100% - 3rem); }
@@ -93,74 +84,8 @@
   }
 }
 
-.home-style--paper .site-header {
-  flex-direction: column;
-  justify-content: center;
-  padding-block: .85rem .55rem;
-}
-
-.home-style--slate {
-  --bg: #eaf0f4;
-  --surface: #f7fafc;
-  --text: #1f2c38;
-  --muted: #4b5c6a;
-  --accent: #2d5a77;
-  --line: #cbd6df;
-  --card-border: #c8d4de;
-  --card-shadow: rgba(31, 44, 56, .075);
-  --home-font: "Inter", system-ui, sans-serif;
-  --display-font: var(--home-font);
-
-  .site-header {
-    min-height: 5.4rem;
-    gap: 1.25rem;
-    padding-block: .45rem;
-  }
-
-  .brand { width: min(58%, 22rem); }
-
-  @media (max-width: 480px) {
-    .site-header { gap: .65rem; min-height: 4.5rem; }
-    .brand { width: min(58%, 18rem); }
-    .site-nav { gap: .75rem; font-size: .85rem; }
-  }
-}
-
-.home-style--charcoal {
-  color-scheme: dark;
-  --bg: #1c1f23;
-  --surface: #16191c;
-  --text: #edf0f2;
-  --muted: #b7c0c6;
-  --accent: #9dc8b6;
-  --line: #393f45;
-  --card-background: #262b30;
-  --card-border: #424a52;
-  --card-shadow: rgba(0, 0, 0, .2);
-  --header-background: #101214;
-  --display-font: var(--home-font);
-  --utility-font: ui-monospace, "SFMono-Regular", Consolas, monospace;
-  --notebook-margin: #1b1e22;
-  --notebook-major-line: #343a40;
-  --notebook-minor-line: #2a3036;
-
-  .site-header { flex-direction: column; align-items: flex-start; }
-  .brand-logo { filter: saturate(.5); }
-  .tgk-masthead::before, .tgk-masthead::after { display: none; }
-
-  .site-nav {
-    width: 100%;
-    padding-top: .2rem;
-    border-top: 1px solid var(--line);
-  }
-
-  .site-nav a span { display: inline; color: var(--muted); }
-  .command { color: var(--muted); }
-  ::selection { background: #59756a; color: #fff; }
-}
-
 @media print {
-  .home-style--charcoal {
+  .layout--home {
     color-scheme: light;
     --bg: #fff;
     --surface: #fff;

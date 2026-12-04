@@ -24,7 +24,7 @@ p { margin: 0 0 1.25rem; }
 .tgk-masthead { background: #fafbf8; border-bottom: 1px solid var(--line); }
 
 @media screen and (min-width: 1050px) {
-  :is(.home-style--charcoal, .layout--post, .field-notebook) {
+  :is(.layout--home, .layout--post, .field-notebook) {
     --notebook-header-width: min(calc(100% - 5rem), 1120px);
     --notebook-clear-width: var(--notebook-header-width);
 
@@ -55,7 +55,7 @@ p { margin: 0 0 1.25rem; }
     .tgk-masthead::before, .tgk-masthead::after { opacity: .6; }
   }
 
-  .home-style--charcoal { --notebook-clear-width: min(86%, 80rem); }
+  .layout--home { --notebook-clear-width: min(86%, 80rem); }
 
   // Protect the wider of the article and masthead columns as the viewport changes.
   .layout--post { --notebook-clear-width: max(var(--notebook-header-width), min(75%, 90rem)); }
@@ -131,32 +131,6 @@ p { margin: 0 0 1.25rem; }
 .card-body a:focus-visible { outline: none; }
 .card-body a:focus-visible::after { outline: 2px solid var(--accent); outline-offset: 3px; }
 .article-card:hover a, .article-card:focus-within a { color: var(--accent); text-decoration: underline; }
-.card-body p { margin: .78rem 0 0; color: var(--muted); font-size: 1rem; line-height: 1.55; }
-
-.tgk-home--title-first .card-cover {
-  order: 1;
-  margin-top: auto;
-  border-radius: 0 0 4px 4px;
-}
-
-.tgk-home--thumbnail-list {
-  .article-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-
-  .article-grid .article-card {
-    display: grid;
-    align-items: center;
-    gap: clamp(.85rem, 1.55vw, 1.25rem);
-    padding: .8rem;
-  }
-
-  .article-grid .article-card--with-cover {
-    grid-template-columns: minmax(0, 32%) minmax(0, 1fr);
-  }
-
-  .article-grid .card-cover { border-radius: 3px; }
-  .article-grid .card-body { padding: .25rem .25rem .25rem 0; }
-  .article-grid .card-meta { gap: .1rem .7rem; margin-top: .5rem; }
-}
 
 .empty-state { display: flex; gap: 1rem; padding: 1.6rem; border: 1px solid var(--line); background: var(--surface); border-radius: 4px; }
 .empty-marker { font: .85rem/1.7 $global-font-family; white-space: nowrap; color: var(--accent); }
@@ -257,8 +231,6 @@ pre code { font-size: 1em; }
   .site-nav { gap: 1.3rem; }
 }
 @media (max-width: 760px) {
-  .tgk-home--thumbnail-list .article-grid { grid-template-columns: minmax(0, 1fr); }
-
   .post-hero--with-cover {
     grid-template-columns: minmax(0, 1fr);
     gap: 1.35rem;
