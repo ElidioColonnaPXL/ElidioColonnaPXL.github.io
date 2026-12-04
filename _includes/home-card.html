@@ -1,5 +1,6 @@
 {% assign entry = include.post %}
 {% assign cover = entry.card_thumbnail | default: entry.thumbnail %}
+{% assign topic = entry.category | default: entry.categories.first %}
 {% assign heading = 'h3' %}
 {% if include.featured %}{% assign heading = 'h2' %}{% endif %}
 <article class="article-card">
@@ -10,11 +11,10 @@
     </div>
   {% endif %}
   <div class="card-body">
+    <{{ heading }}><a href="{{ entry.url | relative_url }}">{{ entry.title | escape }}</a></{{ heading }}>
     <div class="card-meta">
-      {% if include.featured %}<span>Latest investigation</span>{% elsif entry.category %}<span>{{ entry.category | escape }}</span>{% endif %}
+      {% if topic %}<span>{{ topic | escape }}</span>{% endif %}
       <time datetime="{{ entry.date | date_to_xmlschema }}">{{ entry.date | date: "%d %b %Y" }}</time>
     </div>
-    <{{ heading }}><a href="{{ entry.url | relative_url }}">{{ entry.title | escape }}</a></{{ heading }}>
-    <p>{{ entry.card_description | default: entry.description | default: entry.excerpt | strip_html | strip | escape }}</p>
   </div>
 </article>
