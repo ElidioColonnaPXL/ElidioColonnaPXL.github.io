@@ -1,15 +1,17 @@
 ---
 layout: default
 ---
-<main id="main" class="tgk-shell tgk-post" tabindex="-1">
+{% assign post_style = site.post_style | default: 'split' %}
+{% assign topic = page.category | default: page.categories.first %}
+<main id="main" class="tgk-shell tgk-post tgk-post--{{ post_style | escape }}" tabindex="-1">
 <article>
   <header class="page-header post-header">
     <a class="back-link" href="{{ '/' | relative_url }}">← All articles</a>
-    <div class="post-hero{% if page.thumbnail %} post-hero--with-cover{% endif %}">
+    <div class="post-hero{% if page.thumbnail %} post-hero--with-cover{% endif %}{% if page.description %} post-hero--with-summary{% endif %}">
       <div class="post-intro">
         <div class="post-meta">
           <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%d %b %Y" }}</time>
-          {% if page.category %}<span>{{ page.category | escape }}</span>{% endif %}
+          {% if topic %}<span>{{ topic | escape }}</span>{% endif %}
         </div>
         <h1>{{ page.title | escape }}</h1>
         {% if page.description %}<p class="page-subtitle">{{ page.description | escape }}</p>{% endif %}
