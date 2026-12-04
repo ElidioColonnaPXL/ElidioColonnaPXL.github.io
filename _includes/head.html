@@ -29,4 +29,4 @@
 {% feed_meta %}
 <link rel="icon" type="image/png" sizes="96x96" href="{{ '/assets/favicon.png' | relative_url }}">
 <link rel="preload" href="{{ '/assets/fonts/ibm-plex-sans.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="{{ '/assets/css/main.css' | relative_url }}">
+<link rel="stylesheet" href="{{ '/assets/css/main.css' | relative_url }}?v={{ site.time | date: '%s' }}">
