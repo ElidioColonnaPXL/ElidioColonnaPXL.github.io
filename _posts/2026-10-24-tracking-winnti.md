@@ -7,8 +7,8 @@ category: "Threat intelligence"
 ships: [YARA, Sigma]
 tags: [APT41, Winnti, RevivalStone, MITRE ATT&CK, Detection Engineering]
 permalink: /articles/tracking-winnti/
-thumbnail: /assets/images/tracking-winnti/tracking-winnti-apt41-homepage.webp
-thumbnail_alt: "Ivory dragon beside a vintage computer displaying APT41"
+thumbnail: /assets/images/tracking-winnti/tracking-winnti-clue-cover.webp
+thumbnail_alt: 'svchost.exe loads TSMSISrv.dll, highlighted in amber, for the RevivalStone campaign by Winnti'
 ---
 
 *The Guarded Kernel · Threat intelligence · Research reviewed: 24 October 2026*

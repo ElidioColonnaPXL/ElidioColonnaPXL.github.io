@@ -8,8 +8,8 @@ category: "Incident analysis"
 ships: [ES|QL hunts]
 tags: [Windows, Threat Hunting, Scheduled Tasks, Elastic, DFIR]
 permalink: /articles/hunting-scheduled-task-masquerading-in-windows/
-thumbnail: /assets/images/windows-task-masquerading/windows-task-masquerading-after-hours.webp
-thumbnail_alt: "Windows task list with one entry highlighted in amber, beside a clock on a dimly lit desk"
+thumbnail: /assets/images/windows-task-masquerading/windows-task-masquerading-clue-cover.webp
+thumbnail_alt: 'Two task names, SQLConnectivityCheck and a lookalike missing the letter i, with the gap highlighted in amber'
 ---
 
 *The Guarded Kernel · Incident analysis · Research reviewed 21 November 2026*
