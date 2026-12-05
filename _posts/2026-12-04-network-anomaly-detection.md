@@ -8,8 +8,8 @@ category: "Detection engineering"
 ships: [Jupyter notebook]
 tags: [Machine Learning, Random Forest, NSL-KDD, Network Security, Detection Engineering]
 permalink: /articles/network-anomaly-detection/
-thumbnail: /assets/images/network-anomaly-detection/anomaly-map-cover.webp
-thumbnail_alt: "Three streams of mint-green network observations with one amber outlier marked outside the main cluster"
+thumbnail: /assets/images/network-anomaly-detection/network-anomaly-detection-clue-cover.webp
+thumbnail_alt: 'Model accuracy 99.53 percent, but recall for U2R attacks only 45.8 percent, highlighted in amber'
 ---
 
 ## How it works

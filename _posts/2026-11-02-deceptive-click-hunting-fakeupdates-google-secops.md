@@ -8,8 +8,8 @@ category: "Incident analysis"
 ships: [YARA-L]
 tags: [FAKEUPDATES, Google SecOps, Threat Hunting, YARA-L, Detection Engineering]
 permalink: /articles/deceptive-click-fakeupdates/
-thumbnail: /assets/images/deceptive-click/deceptive-click-wide-homepage.webp
-thumbnail_alt: "Google SecOps logo above a disguised Chrome icon and a warning about a fake update"
+thumbnail: /assets/images/deceptive-click/deceptive-click-clue-cover.webp
+thumbnail_alt: 'Command trail: ChromeSetup_v124.zip, wscript to PowerShell, and a .png file renamed to .exe highlighted in amber'
 ---
 
 *The Guarded Kernel · Incident analysis · Research reviewed: 2 November 2026*

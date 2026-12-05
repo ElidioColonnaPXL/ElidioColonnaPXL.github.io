@@ -8,8 +8,8 @@ category: "Malware analysis"
 ships: [YARA, Sigma, SPL]
 tags: [KeyDis, Reverse Engineering, Keylogging, Discord, Detection Engineering]
 permalink: /articles/keydis/
-thumbnail: /assets/images/keydis/keydis-keypresses-to-discord-homepage.webp
-thumbnail_alt: "Keystrokes move from a black keyboard toward the Discord logo"
+thumbnail: /assets/images/keydis/keydis-clue-cover.webp
+thumbnail_alt: 'Code excerpt: SetWindowsHookExA, then on VK_RETURN xtea_encrypt, then POST to discord.com/api highlighted in amber'
 ---
 
 *The Guarded Kernel · Malware analysis · Research reviewed: 27 October 2026*

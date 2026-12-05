@@ -8,8 +8,8 @@ category: "Incident analysis"
 ships: [Sigma draft]
 tags: [PHP2Shell, PHP, CVE-2026-109618, CVE-2026-109619, DFIR]
 permalink: /articles/inside-php2shell-multipart-oom-reverse-shell/
-thumbnail: /assets/images/php2shell/php2shell-php-to-bash-homepage.webp
-thumbnail_alt: "A glowing line connects a PHP browser window to a Bash terminal"
+thumbnail: /assets/images/php2shell/php2shell-clue-cover.webp
+thumbnail_alt: 'Apache MaxRequestWorkers reached, heap bytes leaking into a PHPSESSID cookie, then a www-data shell prompt'
 ---
 
 *The Guarded Kernel · Incident analysis · Research reviewed: 7 November 2026*
