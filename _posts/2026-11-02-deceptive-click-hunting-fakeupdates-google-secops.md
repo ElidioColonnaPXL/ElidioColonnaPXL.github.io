@@ -8,8 +8,8 @@ category: "Incident analysis"
 ships: [YARA-L]
 tags: [FAKEUPDATES, Google SecOps, Threat Hunting, YARA-L, Detection Engineering]
 permalink: /articles/deceptive-click-fakeupdates/
-thumbnail: /assets/images/deceptive-click/deceptive-click-clue-cover.webp
-thumbnail_alt: 'Command trail: ChromeSetup_v124.zip, wscript to PowerShell, and a .png file renamed to .exe highlighted in amber'
+thumbnail: /assets/images/deceptive-click/deceptive-click-emblem-cover.webp
+thumbnail_alt: 'A fake "Your browser is out of date" prompt with a cursor on the amber Update now button'
 ---
 
 *The Guarded Kernel · Incident analysis · Research reviewed: 2 November 2026*

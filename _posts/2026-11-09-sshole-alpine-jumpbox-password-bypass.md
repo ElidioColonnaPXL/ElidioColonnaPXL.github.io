@@ -7,8 +7,8 @@ date: 2026-11-09
 category: "Incident analysis"
 tags: [SSHole, OpenSSH, Alpine Linux, CVE-2026-123158, DFIR]
 permalink: /articles/sshole-alpine-jumpbox-password-bypass/
-thumbnail: /assets/images/sshole/sshole-clue-cover.webp
-thumbnail_alt: 'crypt of an over-long password returns "*", and "*" == "*" grants login, highlighted in amber'
+thumbnail: /assets/images/sshole/sshole-emblem-cover.webp
+thumbnail_alt: 'An open door marked ssh with a large amber asterisk on it'
 ---
 
 *The Guarded Kernel · Incident analysis · Research reviewed: 9 November 2026*

@@ -8,8 +8,8 @@ category: "Malware analysis"
 ships: [YARA, Sigma, SPL]
 tags: [KeyDis, Reverse Engineering, Keylogging, Discord, Detection Engineering]
 permalink: /articles/keydis/
-thumbnail: /assets/images/keydis/keydis-clue-cover.webp
-thumbnail_alt: 'Code excerpt: SetWindowsHookExA, then on VK_RETURN xtea_encrypt, then POST to discord.com/api highlighted in amber'
+thumbnail: /assets/images/keydis/keydis-emblem-cover.webp
+thumbnail_alt: 'An Enter key with amber packets streaming away from it'
 ---
 
 *The Guarded Kernel · Malware analysis · Research reviewed: 27 October 2026*
