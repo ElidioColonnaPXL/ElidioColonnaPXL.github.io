@@ -69,9 +69,6 @@ h1, h2, h3 { font-family: var(--sans); color: var(--text); }
 .button:hover { border-color: var(--accent); color: var(--text); }
 .button--primary, a.button--primary, a.button--primary:visited { background: var(--accent); border-color: var(--accent); color: var(--on-accent); font-weight: 600; }
 .button--primary:hover { background: var(--accent-hover); color: var(--on-accent); }
-.byline { display: flex; align-items: center; gap: .85rem; font-size: .875rem; line-height: 1.45; }
-.byline strong { font-weight: 600; }
-.byline__role { color: var(--muted); }
 .avatar {
   display: inline-flex; align-items: center; justify-content: center; flex: none;
   width: 2.75rem; height: 2.75rem; border-radius: 50%;
@@ -101,7 +98,7 @@ h1, h2, h3 { font-family: var(--sans); color: var(--text); }
 .intro .command { margin-bottom: 1.1rem; }
 .intro h1 { margin: 0; font-size: clamp(2.25rem, 4vw, 2.75rem); line-height: 1.12; font-weight: 650; letter-spacing: -.03em; text-wrap: balance; }
 .intro-copy { margin: 1.25rem 0 0; max-width: 46ch; color: var(--body-muted); font-size: 1.125rem; line-height: 1.65; }
-.intro .byline { margin-top: 1.75rem; }
+.site-stats { margin: 1.5rem 0 0; font: .8125rem/1.6 var(--mono); color: var(--muted); }
 .actions { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1.75rem; }
 
 .featured { position: relative; flex: 1.35 1 26rem; min-width: 0; display: flex; flex-direction: column; overflow: hidden; background: var(--surface); border: 1px solid var(--card-border); border-radius: 10px; }
