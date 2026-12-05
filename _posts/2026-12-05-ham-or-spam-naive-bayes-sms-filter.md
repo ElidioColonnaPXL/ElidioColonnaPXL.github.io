@@ -205,7 +205,7 @@ For a manager, the takeaway is short. A cheap, transparent model can filter most
 
 ## Notebook
 
-[Download the Jupyter notebook]({{ '/assets/downloads/ham-or-spam/ham-or-spam-naive-bayes.ipynb' | relative_url }}) for the full workflow: download, preprocessing, tuning, holdout evaluation and every chart in this article. It downloads the dataset from UCI and needs `scikit-learn`, `nltk`, `pandas` and `matplotlib`.
+[Download the Jupyter notebook]({{ '/assets/downloads/ham-or-spam/ham-or-spam-naive-bayes.ipynb' | relative_url }}) for the full workflow: download, preprocessing, tuning, holdout evaluation and every chart in this article. It downloads the dataset from UCI and needs `scikit-learn`, `nltk`, `pandas`, `matplotlib` and `seaborn`. The notebook saves the trained pipeline with `joblib` for reuse. Like pickle, loading a `.joblib` file can run code, so only load model files you created yourself or fully trust.
 
 [uci]: https://archive.ics.uci.edu/dataset/228/sms+spam+collection
 [paper]: https://dblp.org/rec/conf/doceng/AlmeidaHY11.html

@@ -30,3 +30,8 @@
   kind: Notebook
   what: The full Random Forest workflow, ready to rerun.
   post: /articles/network-anomaly-detection/
+- file: ham-or-spam-naive-bayes.ipynb
+  path: /assets/downloads/ham-or-spam/ham-or-spam-naive-bayes.ipynb
+  kind: Notebook
+  what: The Naive Bayes SMS spam filter, from download to every chart.
+  post: /articles/ham-or-spam-naive-bayes-sms-filter/
