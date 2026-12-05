@@ -11,13 +11,11 @@ layout: default
       <p class="meta">{% if topic %}<span class="meta__topic">{{ topic | escape }}</span> · {% endif %}<time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%d %b %Y" }}</time> · {% include reading-time.html content=content %}</p>
       <h1>{{ page.title | escape }}</h1>
       {% if page.description %}<p class="page-subtitle">{{ page.description | escape }}</p>{% endif %}
+      {%- if page.ships %}
       <div class="post-byline">
-        <div class="byline">
-          <span class="avatar" aria-hidden="true">EC</span>
-          <span><strong>{{ site.author | escape }}</strong><br><span class="byline__role">Junior security analyst · Belgium</span></span>
-        </div>
-        {%- if page.ships %}<div class="ships-line">Ships with {% include badges.html post=page link=true %}</div>{% endif %}
+        <div class="ships-line">Ships with {% include badges.html post=page link=true %}</div>
       </div>
+      {%- endif %}
     </div>
     {%- if page.thumbnail %}
     <img class="post-cover" src="{{ page.thumbnail | relative_url | escape }}" width="1600" height="900" alt="{{ page.thumbnail_alt | escape }}" decoding="async" fetchpriority="high">
