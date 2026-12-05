@@ -220,6 +220,20 @@ h1, h2, h3 { font-family: var(--sans); color: var(--text); }
 .tgk-page .page-subtitle { color: var(--body-muted); font-size: 1.1875rem; }
 .tgk-page .prose { max-width: 45rem; margin-inline: auto; }
 
+.about-intro { display: flex; align-items: center; gap: 1.75rem; margin: 0 0 2.5rem; }
+.about-intro__avatar { flex: 0 0 auto; width: 9rem; height: 9rem; border-radius: 50%; background: #fff; border: 3px solid var(--card-border); object-fit: cover; }
+.about-intro__text p:last-child { margin-bottom: 0; }
+.prose .project-grid { list-style: none; margin: 0 0 2.5rem; padding: 0; display: grid; gap: .875rem; }
+.prose .project-grid > li { margin: 0; padding: 0; }
+.prose .project-grid > li::before { content: none; display: none; }
+.project-card__link, .project-card__link:visited { display: flex; align-items: center; gap: 1.4rem; padding: 1rem 1.25rem 1rem 1rem; background: var(--surface); border: 1px solid var(--card-border); border-radius: 10px; color: var(--text); text-decoration: none; transition: border-color .15s, transform .15s; }
+.project-card__link:hover, .project-card__link:focus-visible { border-color: var(--accent); color: var(--text); transform: translateY(-2px); }
+.prose .project-card__logo { flex: 0 0 auto; display: block; width: 9rem; height: auto; margin: 0; padding: 0; border: 0; border-radius: 0; background: none; box-shadow: none; }
+.project-card__body { display: flex; flex-direction: column; min-width: 0; }
+.project-card__tag { font: .75rem/1.6 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.project-card__summary { margin-top: .2rem; color: var(--body-muted); font-size: .9688rem; line-height: 1.55; }
+.project-card__cta { margin-top: .6rem; font: .8125rem var(--mono); color: var(--accent); }
+
 /* Syntax highlighting, moved from the previous article styles. */
 .prose .highlight {
   .hll { background: var(--surface-2); }
@@ -244,6 +258,10 @@ h1, h2, h3 { font-family: var(--sans); color: var(--text); }
   .post-aside { max-width: none; }
   .tgk-post .prose, .tgk-page .prose { font-size: 1.0625rem; }
   .post-pager__link--next { text-align: left; }
+  .about-intro { flex-direction: column; align-items: flex-start; gap: 1.25rem; }
+  .about-intro__avatar { width: 7.5rem; height: 7.5rem; }
+  .project-card__link { flex-direction: column; align-items: flex-start; gap: .75rem; }
+  .prose .project-card__logo { width: 8rem; }
 }
 
 @media print {

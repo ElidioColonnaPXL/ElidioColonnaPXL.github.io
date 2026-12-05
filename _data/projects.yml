@@ -1,0 +1,26 @@
+# Projects shown on the About page, in display order.
+- name: PentaSOC
+  repo: https://github.com/ElidioColonnaPXL/PentaSOC
+  logo: /assets/images/about/pentasoc.webp
+  tag: Homelab
+  summary: A Raspberry Pi blue team homelab for log collection, network monitoring, detection engineering and alert triage.
+- name: IncidentDossier
+  repo: https://github.com/ElidioColonnaPXL/IncidentDossier
+  logo: /assets/images/about/incidentdossier.webp
+  tag: DFIR case studies
+  summary: Evidence-led DFIR and SOC investigations from lab scenarios, each separating what the evidence shows from the analyst's assessment.
+- name: Infosec Wiki
+  repo: https://github.com/ElidioColonnaPXL/infosec-wiki
+  logo: /assets/images/about/infosec-wiki.webp
+  tag: Knowledge base
+  summary: Practical, provider-neutral security notes for defenders, researchers and students, linked together as a knowledge graph.
+- name: DetectionFoundry
+  repo: https://github.com/ElidioColonnaPXL/DetectionFoundry
+  logo: /assets/images/about/detectionfoundry.webp
+  tag: Detections
+  summary: Tested Sigma, YARA, Wazuh, KQL and SPL detections with ATT&CK mapping and test data that proves each rule fires on the attack and stays quiet on the lookalike.
+- name: GuardedSense
+  repo: https://github.com/ElidioColonnaPXL/GuardedSense
+  logo: /assets/images/about/guardedsense.webp
+  tag: Machine learning
+  summary: Machine learning for the blue team, from spam filtering to network anomaly detection, each model with a reproducible training script and a performance sheet.
