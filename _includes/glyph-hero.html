@@ -1,0 +1,90 @@
+{%- comment -%}
+  Homepage hero: the intro sits over a full-bleed scene that redraws each
+  write-up's cover as tinted monospace glyphs and dissolves to the next one.
+{%- endcomment -%}
+<section class="glyph-hero" aria-labelledby="intro-title" data-glyph-hero>
+  <div class="glyph-hero__scene" aria-hidden="true"><canvas width="1680" height="945"></canvas></div>
+  <div class="intro">
+    <h1 id="intro-title">Incidents, traced to detection logic</h1>
+    <p class="intro-copy">Blue-team field notes on incidents, malware and threat research, each ending in rules you can run.</p>
+    <div class="actions">
+      <a class="button button--primary" href="#articles">Read the write-ups</a>
+      <a class="button" href="#detections">Get the detections</a>
+    </div>
+  </div>
+  {%- if site.posts.size > 0 %}
+  <div class="glyph-hero__now">
+    <span><small>Write-up <span data-i>1</span> of {{ site.posts.size }}</small><a data-l href="{{ site.posts.first.url | relative_url }}">{{ site.posts.first.title | escape }}</a></span>
+    <button type="button" data-n aria-label="Show the next write-up">&gt;</button>
+  </div>
+  {%- endif %}
+</section>
+<script>
+(function () {
+  var root = document.querySelector('[data-glyph-hero]');
+  var posts = [{%- for p in site.posts %}{%- assign c = p.card_thumbnail | default: p.thumbnail %}{% if c %}{"t": {{ p.title | jsonify }}, "u": {{ p.url | relative_url | jsonify }}, "c": {{ c | relative_url | jsonify }}},{% endif %}{%- endfor %}];
+  if (!root || !posts.length || !window.HTMLCanvasElement) return;
+function tgkGlyphs(opts) {
+  var CELL = opts.cell || 12, CHARS = ' .:-=+*0123456789ABCDEF#', crop = opts.crop || 0.5, gain = opts.gain || 3.2, floor = opts.floor || 0.16;
+  var atlas = document.createElement('canvas'); atlas.width = CELL * CHARS.length; atlas.height = CELL;
+  var pen = atlas.getContext('2d');
+  function paintAtlas() { pen.clearRect(0, 0, atlas.width, CELL); pen.font = '500 ' + (CELL - 2) + 'px "IBM Plex Mono", monospace'; pen.textAlign = 'center'; pen.textBaseline = 'middle'; pen.fillStyle = '#fff'; for (var k = 0; k < CHARS.length; k++) pen.fillText(CHARS[k], k * CELL + CELL / 2, CELL / 2 + 1); }
+  paintAtlas(); if (document.fonts) document.fonts.ready.then(paintAtlas);
+  var tinted = document.createElement('canvas'); tinted.width = tinted.height = CELL; var tint = tinted.getContext('2d');
+  return {
+    cell: CELL,
+    sample: function (img, cols, rows) {
+      var c = document.createElement('canvas'); c.width = cols; c.height = rows;
+      var g = c.getContext('2d'), sw = img.width * crop, sh = img.height * crop;
+      g.drawImage(img, (img.width - sw) / 2, (img.height - sh) / 2, sw, sh, 0, 0, cols, rows);
+      var d = g.getImageData(0, 0, cols, rows).data, out = [];
+      for (var i = 0; i < cols * rows; i++) {
+        var r = d[i*4], gg = d[i*4+1], b = d[i*4+2], l = (0.2126*r + 0.7152*gg + 0.0722*b) / 255;
+        out.push({ l: Math.min(1, Math.pow(l, 0.7) * 2.2), col: 'rgb(' + Math.min(255, r*gain|0) + ',' + Math.min(255, gg*gain|0) + ',' + Math.min(255, b*gain|0) + ')', s: Math.random() });
+      }
+      return out;
+    },
+    draw: function (ctx, cols, rows, to, from, p, step) {
+      ctx.clearRect(0, 0, ctx.canvas.width, ctx.canvas.height);
+      for (var i = 0; i < cols * rows; i++) {
+        var f = (from && to[i].s > p) ? from : to, c = f[i];
+        if (c.l < floor) continue;
+        var pick = Math.min(CHARS.length - 1, Math.floor(c.l * (CHARS.length - 1)) + (Math.sin(c.s * 999 + step) > 0.94 ? 1 : 0));
+        tint.globalCompositeOperation = 'copy'; tint.drawImage(atlas, pick * CELL, 0, CELL, CELL, 0, 0, CELL, CELL);
+        tint.globalCompositeOperation = 'source-in'; tint.fillStyle = c.col; tint.fillRect(0, 0, CELL, CELL);
+        ctx.drawImage(tinted, (i % cols) * CELL, Math.floor(i / cols) * CELL);
+      }
+    }
+  };
+};
+  var canvas = root.querySelector('canvas'), ctx = canvas.getContext('2d'), link = root.querySelector('[data-l]'), num = root.querySelector('[data-i]');
+  var G = tgkGlyphs({ cell: 14, crop: 0.56, floor: 0.34 }), COLS = canvas.width / G.cell, ROWS = Math.floor(canvas.height / G.cell);
+  var frames = [], cur = 0, from = null, to = null, t0 = 0, last = performance.now(), step = 0, drawn = 0, visible = true, raf = 0;
+  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function go(i, f) {
+    if (i !== cur) return;
+    from = to; to = f; t0 = performance.now();
+    link.textContent = posts[i].t; link.href = posts[i].u; num.textContent = i + 1;
+    if (reduce) G.draw(ctx, COLS, ROWS, to, null, 1, 0);
+  }
+  function show(i) {
+    cur = (i + posts.length) % posts.length; var k = cur;
+    if (frames[k]) return go(k, frames[k]);
+    var im = new Image(); im.decoding = 'async';
+    im.onload = function () { frames[k] = G.sample(im, COLS, ROWS); go(k, frames[k]); };
+    im.src = posts[k].c;
+  }
+  root.querySelector('[data-n]').addEventListener('click', function () { show(cur + 1); last = performance.now(); });
+  function loop(now) {
+    raf = 0; if (!visible || document.hidden) return;
+    raf = requestAnimationFrame(loop); if (!to) return;
+    var p = Math.min(1, (now - t0) / 1000); if (p >= 1) from = null;
+    if (p < 1 || now - drawn > 110) { drawn = now; G.draw(ctx, COLS, ROWS, to, from, p, step++); }
+    if (now - last > 5500) { last = now; show(cur + 1); }
+  }
+  function wake() { if (!reduce && !raf && visible && !document.hidden) { last = performance.now(); raf = requestAnimationFrame(loop); } }
+  if ('IntersectionObserver' in window) new IntersectionObserver(function (e) { visible = e[0].isIntersecting; wake(); }).observe(root);
+  document.addEventListener('visibilitychange', wake);
+  show(0); wake();
+}());
+</script>
