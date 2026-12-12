@@ -35,3 +35,8 @@
   kind: Notebook
   what: The Naive Bayes SMS spam filter, from download to every chart.
   post: /articles/ham-or-spam-naive-bayes-sms-filter/
+- file: seeing-malware-resnet50-byteplots.ipynb
+  path: /assets/downloads/seeing-malware/seeing-malware-resnet50-byteplots.ipynb
+  kind: Notebook
+  what: Malimg byteplots, both ResNet50 runs and every chart.
+  post: /articles/seeing-malware-resnet50-byteplots/
