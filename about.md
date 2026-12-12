@@ -12,7 +12,7 @@ description: "About The Guarded Kernel, a personal blog about blue teaming, inci
 <div class="about-intro">
   <img class="about-intro__avatar" src="/assets/images/about/avatar.webp" alt="Profile picture: a line drawing of a classical statue head" width="160" height="160">
   <div class="about-intro__text" markdown="1">
-I'm a junior security analyst based in Belgium, focused on incident analysis, detection engineering, and threat research.
+I'm Elidio Colonna, a junior security analyst based in Belgium, focused on incident analysis, detection engineering, and threat research.
 
 The Guarded Kernel documents my work in these areas through investigations, lab projects, and technical articles.
   </div>

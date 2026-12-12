@@ -44,6 +44,10 @@
   --color-accent-ink: oklch(18% 0.03 165);
   --color-focus: oklch(84% 0.14 162);
   --color-figure-ground: oklch(96% 0.004 160);
+  --color-code-bg: oklch(13% 0.008 170);
+  --color-code-ink: oklch(95% 0.008 160);
+  --color-code-rule: oklch(29% 0.012 170);
+  --logo-filter: none;
   --shadow-card: 0 24px 48px -24px oklch(5% 0.01 170 / .7);
   --font-display: "Mona Sans", ui-sans-serif, system-ui, sans-serif;
   --font-body: var(--font-display);
@@ -53,6 +57,29 @@
   --dur-short: 140ms; --ease-out: cubic-bezier(.2, .7, .2, 1);
   --shell: 75rem;
 }
+
+/* Light mode: same system on paper, toggled by the sun/moon button in the masthead. */
+:root[data-theme="light"] {
+  color-scheme: light;
+  --color-paper: oklch(97.5% 0.004 120);
+  --color-paper-2: oklch(94.5% 0.006 140);
+  --color-paper-3: oklch(91% 0.008 150);
+  --color-deep: oklch(93% 0.006 140);
+  --color-ink: oklch(21% 0.012 170);
+  --color-ink-2: oklch(33% 0.012 170);
+  --color-muted: oklch(47% 0.012 170);
+  --color-rule: oklch(88% 0.008 150);
+  --color-rule-2: oklch(76% 0.01 150);
+  --color-accent: oklch(47% 0.11 162);
+  --color-accent-hover: oklch(40% 0.1 162);
+  --color-accent-line: oklch(70% 0.07 162);
+  --color-accent-ink: oklch(98% 0.004 120);
+  --color-focus: oklch(47% 0.11 162);
+  --color-figure-ground: oklch(99% 0.002 120);
+  --logo-filter: invert(1) hue-rotate(180deg) saturate(.6);
+  --shadow-card: 0 20px 40px -28px oklch(30% 0.02 170 / .35);
+}
+:root[data-theme="light"] .prose .article-figure > a { box-shadow: inset 0 0 0 1px var(--color-rule); }
 
 html { font-size: 16px; overflow-x: clip; scroll-padding-top: var(--space-lg); }
 body { overflow-x: clip; background: var(--color-paper); color: var(--color-ink); font-family: var(--font-body); font-size: 1.0625rem; line-height: 1.6; -webkit-font-smoothing: antialiased; }
@@ -91,11 +118,18 @@ a.badge--ships:hover { background: var(--color-accent-hover); color: var(--color
 .tgk-masthead { background: var(--color-paper); border-bottom: 1px solid var(--color-rule); }
 .site-header { flex-flow: row wrap; justify-content: space-between; align-items: center; gap: var(--space-xs) var(--space-xl); min-height: 0; padding-block: var(--space-xs); }
 .brand { display: block; overflow: hidden; width: min(100%, 17rem); max-width: 100%; height: 3rem; }
-.brand-logo { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center; filter: none; }
+.brand-logo { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center; filter: var(--logo-filter); }
 .site-nav { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2xs) var(--space-lg); font: 400 .9375rem/1.5 var(--font-body); }
 .site-nav a, .site-nav a:visited { padding: var(--space-xs) 0; color: var(--color-muted); text-decoration: none; }
 .site-nav a:hover, .site-nav a[aria-current="page"] { color: var(--color-ink); }
 .site-nav .nav-icon { display: inline-flex; align-items: center; justify-content: center; width: 2.75rem; height: 2.75rem; padding: 0; }
+.site-nav .nav-icon + .nav-icon { margin-left: calc(var(--space-lg) * -1); }
+.theme-toggle { border: 0; background: none; color: var(--color-muted); cursor: pointer; transition: color var(--dur-short) var(--ease-out); }
+.theme-toggle:hover { color: var(--color-ink); }
+.theme-toggle[hidden] { display: none; }
+.theme-toggle__moon { display: none; }
+:root[data-theme="light"] .theme-toggle__sun { display: none; }
+:root[data-theme="light"] .theme-toggle__moon { display: block; }
 
 /* Footer */
 .page__footer { margin-top: 0; background: var(--color-deep); border-top: 1px solid var(--color-rule); color: var(--color-muted) !important; }
@@ -192,8 +226,8 @@ a.badge--ships:hover { background: var(--color-accent-hover); color: var(--color
 .prose blockquote { margin: var(--space-xl) 0; padding: var(--space-md) var(--space-lg); background: var(--color-paper-2); border: 0; border-left: 2px solid var(--color-accent); color: var(--color-ink-2); font-style: normal; }
 .prose code, .prose pre { font-family: var(--font-mono); }
 .prose :not(pre) > code { padding: .05em .4em; font-size: .85em; background: var(--color-paper-3); border: 0; border-radius: 0; color: var(--color-ink); }
-.prose :is(div.highlighter-rouge, figure.highlight) { margin: 0 0 var(--space-lg); background: var(--color-deep); border: 1px solid var(--color-rule); border-radius: 0; }
-.prose pre { margin: 0; padding: var(--space-md) var(--space-lg); background: var(--color-deep); border: 0; color: var(--color-ink); font-size: .875rem; line-height: 1.65; }
+.prose :is(div.highlighter-rouge, figure.highlight) { margin: 0 0 var(--space-lg); background: var(--color-code-bg); border: 1px solid var(--color-code-rule); border-radius: 0; }
+.prose pre { margin: 0; padding: var(--space-md) var(--space-lg); background: var(--color-code-bg); border: 0; color: var(--color-code-ink); font-size: .875rem; line-height: 1.65; }
 .prose table { display: block; overflow-x: auto; width: 100%; margin: 0 0 var(--space-lg); border-collapse: collapse; font-size: .9375rem; border: 0; }
 .prose th, .prose td { padding: var(--space-sm) var(--space-md); border: 0; border-bottom: 1px solid var(--color-rule); text-align: left; vertical-align: top; }
 .prose th { color: var(--color-muted); font-weight: 500; border-bottom-color: var(--color-rule-2); }
@@ -244,8 +278,8 @@ a.badge--ships:hover { background: var(--color-accent-hover); color: var(--color
 /* Syntax highlighting */
 .prose .highlight {
   .hll { background: var(--color-paper-3); }
-  :is(.c, .cm, .cp, .c1, .cs, .gp, .sd, td.gutter, td.rouge-gutter) { color: var(--color-muted); }
-  :is(.n, .p, .gh, .nb, .ni, .nl, .py, .w, .sc, .bp) { color: var(--color-ink); }
+  :is(.c, .cm, .cp, .c1, .cs, .gp, .sd, td.gutter, td.rouge-gutter) { color: oklch(70% 0.014 165); }
+  :is(.n, .p, .gh, .nb, .ni, .nl, .py, .w, .sc, .bp) { color: var(--color-code-ink); }
   :is(.err, .gd, .no, .ne, .nv, .vc, .vg, .vi) { color: oklch(80% 0.09 25); }
   :is(.k, .kc, .kd, .kp, .kr) { color: oklch(82% 0.08 300); }
   :is(.o, .gu, .kn, .nd, .nt, .ow) { color: oklch(82% 0.06 200); }
