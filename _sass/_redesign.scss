@@ -144,8 +144,9 @@ a.badge--ships:hover { background: var(--color-accent-hover); color: var(--color
 /* Hero: intro over a full-bleed glyph scene redrawn from the write-up covers */
 .glyph-hero { position: relative; min-height: calc(100vh - 4rem); display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); align-items: center; padding-block: var(--space-2xl); }
 .glyph-hero__scene { position: absolute; inset-block: 0; left: calc(50% - 50vw); right: calc(50% - 50vw); z-index: 0; overflow: hidden; }
-.glyph-hero__scene canvas { position: absolute; right: -4%; top: 50%; transform: translateY(-50%); height: 118%; width: auto; aspect-ratio: 16 / 9; filter: var(--glyph-filter); -webkit-mask: radial-gradient(closest-side, #000 70%, transparent); mask: radial-gradient(closest-side, #000 70%, transparent); }
-.glyph-hero__scene::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, var(--color-paper) 18%, transparent 52%); }
+.glyph-hero__scene canvas { position: absolute; right: -4%; top: 50%; transform: translateY(-50%); height: 118%; width: auto; aspect-ratio: 16 / 9; opacity: .55; filter: var(--glyph-filter); -webkit-mask: radial-gradient(closest-side, #000 70%, transparent); mask: radial-gradient(closest-side, #000 70%, transparent); }
+.glyph-hero__scene::after { content: ""; position: absolute; inset: 0; background: radial-gradient(ellipse 46rem 34rem at calc(50% - 30rem) 50%, var(--color-paper) 45%, transparent 100%); }
+.glyph-hero h1, .glyph-hero .intro-copy { text-shadow: 0 0 1.5rem var(--color-paper), 0 0 .5rem var(--color-paper); }
 .glyph-hero .intro { position: relative; z-index: 1; }
 .glyph-hero__now { position: absolute; z-index: 1; right: 0; bottom: var(--space-2xl); display: flex; align-items: center; gap: var(--space-md); max-width: 30rem; padding: var(--space-sm) var(--space-md); background: var(--color-paper-2); box-shadow: var(--shadow-card); }
 .glyph-hero__now small { display: block; font-size: .8125rem; font-weight: 500; color: var(--color-muted); }
