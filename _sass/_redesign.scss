@@ -160,7 +160,7 @@ a.badge--ships:hover { background: var(--color-accent-hover); color: var(--color
 .panel__links { display: flex; flex-wrap: wrap; gap: var(--space-2xs) var(--space-lg); margin: 0; }
 
 /* Article page */
-.tgk-post .post-header { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); align-items: end; gap: var(--space-xl) var(--space-3xl); max-width: none; padding-block: var(--space-3xl) var(--space-2xl); margin: 0; border-bottom: 1px solid var(--color-rule); }
+.tgk-post .post-header { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); align-items: start; gap: var(--space-xl) var(--space-3xl); max-width: none; padding-block: var(--space-3xl) var(--space-2xl); margin: 0; border-bottom: 1px solid var(--color-rule); }
 .tgk-post .post-header:not(.post-header--with-cover) { grid-template-columns: minmax(0, 1fr); }
 .post-intro { min-width: 0; }
 .breadcrumb { display: flex; gap: var(--space-xs); margin-bottom: var(--space-lg); font-size: .875rem; font-weight: 500; color: var(--color-muted); }
