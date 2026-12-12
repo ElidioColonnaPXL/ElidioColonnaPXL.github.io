@@ -5,12 +5,10 @@ description: "A personal blue-team blog about investigating incidents, understan
 {%- assign latest = site.posts.first -%}
 <section class="home-hero" aria-labelledby="intro-title">
   <div class="intro">
-    <p class="command" aria-hidden="true"><span class="prompt">~ $</span> whoami</p>
-    <h1 id="intro-title">Every incident leaves a trail. These are the ones I followed.</h1>
-    <p class="intro-copy">Blue-team field notes: incident write-ups, malware teardowns and threat research, each ending in detection logic you can take into your own SIEM.</p>
-    <p class="site-stats">{{ site.posts.size }} write-ups · {{ site.data.detections.size }} detections · updated <time datetime="{{ latest.date | date_to_xmlschema }}">{{ latest.date | date: "%d %b %Y" }}</time></p>
+    <h1 id="intro-title">Incidents, traced to detection logic</h1>
+    <p class="intro-copy">Blue-team field notes on incidents, malware and threat research, each ending in rules you can run.</p>
     <div class="actions">
-      <a class="button button--primary" href="#articles">Browse all write-ups</a>
+      <a class="button button--primary" href="#articles">Read the write-ups</a>
       <a class="button" href="#detections">Get the detections</a>
     </div>
   </div>
@@ -20,7 +18,7 @@ description: "A personal blue-team blog about investigating incidents, understan
   <article class="featured">
     {%- if cover %}<img class="featured__cover" src="{{ cover | relative_url | escape }}" width="1600" height="900" alt="" decoding="async" fetchpriority="high">{% endif %}
     <div class="featured__body">
-      <p class="meta"><span class="new-pill">New</span>{% if topic %}{{ topic | escape }} · {% endif %}<time datetime="{{ latest.date | date_to_xmlschema }}">{{ latest.date | date: "%d %b %Y" }}</time> · {% include reading-time.html content=latest.content %}</p>
+      <p class="meta"><span class="meta__new">Latest</span>{% if topic %}<span>{{ topic | escape }}</span>{% endif %}<time datetime="{{ latest.date | date_to_xmlschema }}">{{ latest.date | date: "%d %b %Y" }}</time><span>{% include reading-time.html content=latest.content %}</span></p>
       <h2><a href="{{ latest.url | relative_url }}">{{ latest.title | escape }}</a></h2>
       {%- assign blurb = latest.description | default: latest.card_description %}
       {%- if blurb %}<p class="featured__desc">{{ blurb | escape }}</p>{% endif %}
@@ -33,7 +31,6 @@ description: "A personal blue-team blog about investigating incidents, understan
 <section id="articles" class="articles-section" aria-labelledby="articles-title">
   <div class="section-heading">
     <div>
-      <p class="command" aria-hidden="true"><span class="prompt">~ $</span> ls ./articles --sort=date</p>
       <h2 id="articles-title">All write-ups</h2>
     </div>
     {%- assign topics = site.posts | group_by: "category" %}
@@ -57,7 +54,6 @@ description: "A personal blue-team blog about investigating incidents, understan
 
 {%- if site.data.detections.size > 0 %}
 <section id="detections" class="detections-section" aria-labelledby="detections-title">
-  <p class="command" aria-hidden="true"><span class="prompt">~ $</span> ls ./detections</p>
   <div class="section-heading section-heading--wrap">
     <h2 id="detections-title">Detection library</h2>
     <p>Rules and notebooks that came out of the write-ups. Each links back to the investigation that produced it.</p>
@@ -68,7 +64,7 @@ description: "A personal blue-team blog about investigating incidents, understan
     <li class="detection-card">
       <div class="detection-card__head"><a class="detection-card__file" href="{{ d.path | relative_url }}" download>{{ d.file }}</a><span class="badge badge--ships">{{ d.kind }}</span></div>
       <p>{{ d.what }}</p>
-      {%- if source %}<a class="detection-card__from" href="{{ source.url | relative_url }}">From: {{ source.title | split: ':' | first }}</a>{% endif %}
+      {%- if source %}<a class="detection-card__from" href="{{ source.url | relative_url }}">From {{ source.title | split: ':' | first }}</a>{% endif %}
     </li>
     {%- endfor %}
   </ul>
@@ -78,8 +74,8 @@ description: "A personal blue-team blog about investigating incidents, understan
 <section class="home-panels" aria-label="About and subscribe">
   <div class="panel">
     <h2>About this notebook</h2>
-    <p>I'm Elidio, a junior security analyst in Belgium. I write to make sense of what I investigate: what happened, what the evidence shows, and what a defender can do with it.</p>
-    <p class="panel__links"><a href="{{ '/about/' | relative_url }}">More about me</a> <a href="https://github.com/{{ site.github_username }}">GitHub</a></p>
+    <p>A junior security analyst in Belgium, writing to make sense of what I investigate: what happened, what the evidence shows, and what a defender can do with it.</p>
+    <p class="panel__links"><a href="{{ '/about/' | relative_url }}">About</a> <a href="https://github.com/{{ site.github_username }}">GitHub</a></p>
   </div>
   <div class="panel panel--accent">
     <h2>Follow new write-ups</h2>

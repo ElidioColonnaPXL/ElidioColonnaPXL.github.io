@@ -7,10 +7,10 @@ layout: default
 <article>
   <header class="post-header{% if page.thumbnail %} post-header--with-cover{% endif %}">
     <div class="post-intro">
-      <nav class="breadcrumb" aria-label="Breadcrumb"><a href="{{ '/#articles' | relative_url }}">~/articles</a>{% if topic %} <span aria-hidden="true">/</span> {{ topic | slugify }}{% endif %}</nav>
-      <p class="meta">{% if topic %}<span class="meta__topic">{{ topic | escape }}</span> · {% endif %}<time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%d %b %Y" }}</time> · {% include reading-time.html content=content %}</p>
+      <nav class="breadcrumb" aria-label="Breadcrumb"><a href="{{ '/#articles' | relative_url }}">Articles</a>{% if topic %}<span aria-hidden="true">/</span><span>{{ topic | escape }}</span>{% endif %}</nav>
       <h1>{{ page.title | escape }}</h1>
       {% if page.description %}<p class="page-subtitle">{{ page.description | escape }}</p>{% endif %}
+      <p class="meta"><time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%d %b %Y" }}</time><span>{% include reading-time.html content=content %}</span></p>
       {%- if page.ships %}
       <div class="post-byline">
         <div class="ships-line">Ships with {% include badges.html post=page link=true %}</div>
@@ -29,13 +29,12 @@ layout: default
 
       {%- if downloads.size > 0 %}
       <section id="detections" class="download-box" aria-labelledby="downloads-title">
-        <p class="download-box__eyebrow">Take it with you</p>
         <h2 id="downloads-title">Detections from this investigation</h2>
         <p>Test them in your own environment first; they target the examined sample or lab data.</p>
         <ul>
           {%- for d in downloads %}
           <li>
-            <span><span class="download-box__file">{{ d.file }}</span><br><span class="download-box__what">{{ d.kind }} · {{ d.what }}</span></span>
+            <span><span class="download-box__file">{{ d.file }}</span><br><span class="download-box__what"><span class="download-box__kind">{{ d.kind }}</span> {{ d.what }}</span></span>
             <a class="button" href="{{ d.path | relative_url }}" download>Download</a>
           </li>
           {%- endfor %}
@@ -49,8 +48,8 @@ layout: default
 
   {%- if page.previous or page.next %}
   <nav class="post-pager" aria-label="More write-ups">
-    {%- if page.previous %}<a class="post-pager__link" href="{{ page.previous.url | relative_url }}"><span>← Older</span>{{ page.previous.title | escape }}</a>{% endif %}
-    {%- if page.next %}<a class="post-pager__link post-pager__link--next" href="{{ page.next.url | relative_url }}"><span>Newer →</span>{{ page.next.title | escape }}</a>{% endif %}
+    {%- if page.previous %}<a class="post-pager__link" href="{{ page.previous.url | relative_url }}"><span>Older</span>{{ page.previous.title | escape }}</a>{% endif %}
+    {%- if page.next %}<a class="post-pager__link post-pager__link--next" href="{{ page.next.url | relative_url }}"><span>Newer</span>{{ page.next.title | escape }}</a>{% endif %}
   </nav>
   {%- endif %}
 </article>

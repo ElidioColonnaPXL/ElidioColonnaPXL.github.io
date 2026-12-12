@@ -2,15 +2,14 @@
 {%- assign cover = entry.card_thumbnail | default: entry.thumbnail -%}
 {%- assign topic = entry.category | default: entry.categories.first -%}
 <li class="post-row" data-topic="{{ topic | slugify }}">
-  <time class="post-row__date" datetime="{{ entry.date | date_to_xmlschema }}">{{ entry.date | date: "%d %b %Y" }}</time>
-  {%- if cover %}
-  <img class="post-row__cover" src="{{ cover | relative_url | escape }}" width="1600" height="900" alt="" loading="lazy" decoding="async">
-  {%- endif %}
   <div class="post-row__body">
-    <p class="meta">{% if topic %}<span class="meta__topic">{{ topic | escape }}</span> · {% endif %}{% include reading-time.html content=entry.content %}</p>
     <h3><a href="{{ entry.url | relative_url }}">{{ entry.title | escape }}</a></h3>
     {%- assign blurb = entry.description | default: entry.card_description -%}
     {%- if blurb %}<p class="post-row__desc">{{ blurb | escape }}</p>{% endif %}
+    <p class="meta"><time datetime="{{ entry.date | date_to_xmlschema }}">{{ entry.date | date: "%d %b %Y" }}</time>{% if topic %}<span class="meta__topic">{{ topic | escape }}</span>{% endif %}<span>{% include reading-time.html content=entry.content %}</span></p>
     {% include badges.html post=entry tags=2 %}
   </div>
+  {%- if cover %}
+  <img class="post-row__cover" src="{{ cover | relative_url | escape }}" width="1600" height="900" alt="" loading="lazy" decoding="async">
+  {%- endif %}
 </li>
