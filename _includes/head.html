@@ -1,7 +1,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="dark">
-<meta name="theme-color" content="#0b0d0f">
+<meta name="theme-color" content="#131715">
 <title>{% if page.seo_title %}{{ page.seo_title | escape }}{% else %}{% if page.title %}{{ page.title | escape }} · {% endif %}{{ site.title | escape }}{% endif %}</title>
 {%- assign meta_description = page.description | default: site.description %}
 {%- assign meta_image = page.thumbnail | default: page.card_thumbnail %}
@@ -28,5 +28,5 @@
 {%- endif %}
 {% feed_meta %}
 <link rel="icon" type="image/png" sizes="96x96" href="{{ '/assets/favicon.png' | relative_url }}">
-<link rel="preload" href="{{ '/assets/fonts/ibm-plex-sans.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="{{ '/assets/fonts/mona-sans-latin.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="{{ '/assets/css/main.css' | relative_url }}">
