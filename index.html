@@ -2,31 +2,7 @@
 layout: home
 description: "A personal blue-team blog about investigating incidents, understanding attacker behaviour, and building better detections."
 ---
-{%- assign latest = site.posts.first -%}
-<section class="home-hero" aria-labelledby="intro-title">
-  <div class="intro">
-    <h1 id="intro-title">Incidents, traced to detection logic</h1>
-    <p class="intro-copy">Blue-team field notes on incidents, malware and threat research, each ending in rules you can run.</p>
-    <div class="actions">
-      <a class="button button--primary" href="#articles">Read the write-ups</a>
-      <a class="button" href="#detections">Get the detections</a>
-    </div>
-  </div>
-  {%- if latest %}
-  {%- assign cover = latest.card_thumbnail | default: latest.thumbnail %}
-  {%- assign topic = latest.category | default: latest.categories.first %}
-  <article class="featured">
-    {%- if cover %}<img class="featured__cover" src="{{ cover | relative_url | escape }}" width="1600" height="900" alt="" decoding="async" fetchpriority="high">{% endif %}
-    <div class="featured__body">
-      <p class="meta"><span class="meta__new">Latest</span>{% if topic %}<span>{{ topic | escape }}</span>{% endif %}<time datetime="{{ latest.date | date_to_xmlschema }}">{{ latest.date | date: "%d %b %Y" }}</time><span>{% include reading-time.html content=latest.content %}</span></p>
-      <h2><a href="{{ latest.url | relative_url }}">{{ latest.title | escape }}</a></h2>
-      {%- assign blurb = latest.description | default: latest.card_description %}
-      {%- if blurb %}<p class="featured__desc">{{ blurb | escape }}</p>{% endif %}
-      {%- if latest.ships %}<div class="ships-line">Ships with {% include badges.html post=latest %}</div>{% endif %}
-    </div>
-  </article>
-  {%- endif %}
-</section>
+{% include glyph-hero.html %}
 
 <section id="articles" class="articles-section" aria-labelledby="articles-title">
   <div class="section-heading">
