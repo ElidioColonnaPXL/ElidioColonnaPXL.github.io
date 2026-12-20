@@ -295,10 +295,9 @@ a.badge--ships:hover { background: var(--color-accent-hover); color: var(--color
 
 @media (max-width: 56em) {
   .glyph-hero, .tgk-post .post-header, .home-panels { grid-template-columns: minmax(0, 1fr); }
-  .glyph-hero { min-height: 0; align-items: start; padding-block: var(--space-2xl) 18rem; }
-  .glyph-hero__scene canvas { height: 17rem; top: auto; bottom: 3rem; right: 50%; transform: translateX(50%); }
-  .glyph-hero__scene::after { background: linear-gradient(180deg, var(--color-paper) calc(100% - 20rem), transparent calc(100% - 14rem)); }
-  .glyph-hero__now { left: 0; bottom: var(--space-lg); }
+  .glyph-hero { min-height: 0; align-items: start; padding-block: var(--space-2xl); gap: var(--space-xl); }
+  .glyph-hero__scene { display: none; }
+  .glyph-hero__now { position: static; max-width: none; }
   .post-body { grid-template-columns: minmax(0, 1fr); }
   .post-aside { grid-column: 1; grid-row: 1; }
   .post-main { grid-row: 2; }

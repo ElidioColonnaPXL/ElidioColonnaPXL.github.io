@@ -61,14 +61,17 @@ function tgkGlyphs(opts) {
   var G = tgkGlyphs({ cell: 14, crop: 0.56, floor: 0.34 }), COLS = canvas.width / G.cell, ROWS = Math.floor(canvas.height / G.cell);
   var frames = [], cur = 0, from = null, to = null, t0 = 0, last = performance.now(), step = 0, drawn = 0, visible = true, raf = 0;
   var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  /* Phones and narrow screens get no glyph scene: no cover downloads, no canvas work, no animation loop. */
+  var narrow = matchMedia('(max-width: 56em)');
   function go(i, f) {
     if (i !== cur) return;
     from = to; to = f; t0 = performance.now();
     link.textContent = posts[i].t; link.href = posts[i].u; num.textContent = i + 1;
-    if (reduce) G.draw(ctx, COLS, ROWS, to, null, 1, 0);
+    if (reduce && f) G.draw(ctx, COLS, ROWS, to, null, 1, 0);
   }
   function show(i) {
     cur = (i + posts.length) % posts.length; var k = cur;
+    if (narrow.matches) { from = null; return go(k, to); }
     if (frames[k]) return go(k, frames[k]);
     var im = new Image(); im.decoding = 'async';
     im.onload = function () { frames[k] = G.sample(im, COLS, ROWS); go(k, frames[k]); };
@@ -82,9 +85,11 @@ function tgkGlyphs(opts) {
     if (p < 1 || now - drawn > 110) { drawn = now; G.draw(ctx, COLS, ROWS, to, from, p, step++); }
     if (now - last > 5500) { last = now; show(cur + 1); }
   }
-  function wake() { if (!reduce && !raf && visible && !document.hidden) { last = performance.now(); raf = requestAnimationFrame(loop); } }
+  function wake() { if (!reduce && !narrow.matches && !raf && visible && !document.hidden) { last = performance.now(); raf = requestAnimationFrame(loop); } }
   if ('IntersectionObserver' in window) new IntersectionObserver(function (e) { visible = e[0].isIntersecting; wake(); }).observe(root);
   document.addEventListener('visibilitychange', wake);
-  show(0); wake();
+  if (narrow.addEventListener) narrow.addEventListener('change', function () { if (!narrow.matches) show(cur); wake(); });
+  if (!narrow.matches) show(0);
+  wake();
 }());
 </script>
