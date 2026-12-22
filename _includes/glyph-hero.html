@@ -13,7 +13,11 @@
     </div>
   </div>
   {%- if site.posts.size > 0 %}
+  {%- assign first_cover = site.posts.first.card_thumbnail | default: site.posts.first.thumbnail %}
   <div class="glyph-hero__now">
+    {%- if first_cover %}
+    <div class="glyph-hero__thumb" aria-hidden="true"><img data-c src="{{ first_cover | relative_url | escape }}" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
+    {%- endif %}
     <span><small>Write-up <span data-i>1</span> of {{ site.posts.size }}</small><a data-l href="{{ site.posts.first.url | relative_url }}">{{ site.posts.first.title | escape }}</a></span>
     <button type="button" data-n aria-label="Show the next write-up">&gt;</button>
   </div>
@@ -57,7 +61,7 @@ function tgkGlyphs(opts) {
     }
   };
 };
-  var canvas = root.querySelector('canvas'), ctx = canvas.getContext('2d'), link = root.querySelector('[data-l]'), num = root.querySelector('[data-i]');
+  var canvas = root.querySelector('canvas'), ctx = canvas.getContext('2d'), link = root.querySelector('[data-l]'), num = root.querySelector('[data-i]'), thumb = root.querySelector('[data-c]');
   var G = tgkGlyphs({ cell: 14, crop: 0.56, floor: 0.34 }), COLS = canvas.width / G.cell, ROWS = Math.floor(canvas.height / G.cell);
   var frames = [], cur = 0, from = null, to = null, t0 = 0, last = performance.now(), step = 0, drawn = 0, visible = true, raf = 0;
   var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -67,6 +71,7 @@ function tgkGlyphs(opts) {
     if (i !== cur) return;
     from = to; to = f; t0 = performance.now();
     link.textContent = posts[i].t; link.href = posts[i].u; num.textContent = i + 1;
+    if (thumb) thumb.src = posts[i].c;
     if (reduce && f) G.draw(ctx, COLS, ROWS, to, null, 1, 0);
   }
   function show(i) {

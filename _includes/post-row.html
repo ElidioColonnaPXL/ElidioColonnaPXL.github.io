@@ -10,6 +10,6 @@
     {% include badges.html post=entry tags=2 %}
   </div>
   {%- if cover %}
-  <img class="post-row__cover" src="{{ cover | relative_url | escape }}" width="1600" height="900" alt="" loading="lazy" decoding="async">
+  <div class="post-row__media"><img class="post-row__cover" src="{{ cover | relative_url | escape }}" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
   {%- endif %}
 </li>
