@@ -15,6 +15,7 @@
   name: IncidentDossier
   repo: https://github.com/ElidioColonnaPXL/IncidentDossier
   mark: { dark: /assets/images/about/logos/incidentdossier-mark-dark.svg, light: /assets/images/about/logos/incidentdossier-mark-light.svg }
+  title: { dark: /assets/images/about/logos/incidentdossier-title-dark.svg, light: /assets/images/about/logos/incidentdossier-title-light.svg }
   tag: DFIR case studies
   summary: Evidence-led DFIR and SOC investigations from lab scenarios, each separating what the evidence shows from the analyst's assessment.
 - id: wiki

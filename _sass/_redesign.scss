@@ -304,11 +304,12 @@ a.badge--ships:hover { background: var(--color-accent-hover); color: var(--color
 .vault__node:focus:not(:focus-visible) { outline: none; }
 .vault__node:focus-visible { border-radius: 50%; }
 .vault__node[data-group="pentasoc"] { --node: oklch(66% 0.2 18); }
-.vault__node[data-group="dossier"] { --node: var(--color-ink-2); }
+.vault__node[data-group="dossier"] { --node: #ff9d4a; }
 .vault__node[data-group="wiki"] { --node: #5f92ff; }
 .vault__node[data-group="foundry"] { --node: #2a72ff; }
 .vault__node[data-group="sense"] { --node: #a98aff; }
 :root[data-theme="light"] .vault__node[data-group="pentasoc"] { --node: oklch(55% 0.21 20); }
+:root[data-theme="light"] .vault__node[data-group="dossier"] { --node: #a8480c; }
 :root[data-theme="light"] .vault__node[data-group="wiki"] { --node: #1557ff; }
 :root[data-theme="light"] .vault__node[data-group="foundry"] { --node: #0059fc; }
 :root[data-theme="light"] .vault__node[data-group="sense"] { --node: #7b3ff2; }
