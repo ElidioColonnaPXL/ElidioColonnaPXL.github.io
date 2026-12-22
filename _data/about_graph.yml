@@ -1,0 +1,112 @@
+# The small nodes in the About page graph, grouped by project id (see projects.yml).
+# Articles are added on their own. `posts` lists the permalinks a node links to.
+
+pentasoc:
+  - name: "Penta-Wazuh"
+    url: https://github.com/ElidioColonnaPXL/PentaSOC#nodes
+  - name: "Penta-Monitor"
+    url: https://github.com/ElidioColonnaPXL/PentaSOC#nodes
+  - name: "Penta-Vault"
+    url: https://github.com/ElidioColonnaPXL/PentaSOC#nodes
+  - name: "Penta-Sensor"
+    url: https://github.com/ElidioColonnaPXL/PentaSOC#nodes
+  - name: "Pentasploit"
+    url: https://github.com/ElidioColonnaPXL/PentaSOC#nodes
+  - name: "Penta-Station"
+    url: https://github.com/ElidioColonnaPXL/PentaSOC#nodes
+dossier:
+  - name: "Brutus"
+    url: https://github.com/ElidioColonnaPXL/IncidentDossier/tree/main/htb-incidents/brutus/
+  - name: "Campfire-1"
+    url: https://github.com/ElidioColonnaPXL/IncidentDossier/tree/main/htb-incidents/campfire-1/
+  - name: "Jinkies"
+    url: https://github.com/ElidioColonnaPXL/IncidentDossier/tree/main/htb-incidents/jinkies/
+  - name: "LogJammer"
+    url: https://github.com/ElidioColonnaPXL/IncidentDossier/tree/main/htb-incidents/logjammer/
+  - name: "PhantomRing"
+    url: https://github.com/ElidioColonnaPXL/IncidentDossier/tree/main/htb-incidents/phantom-ring/
+  - name: "Recollection"
+    url: https://github.com/ElidioColonnaPXL/IncidentDossier/tree/main/htb-incidents/recollection/
+  - name: "ReliableThreat"
+    url: https://github.com/ElidioColonnaPXL/IncidentDossier/tree/main/htb-incidents/reliable-threat/
+  - name: "RogueOne"
+    url: https://github.com/ElidioColonnaPXL/IncidentDossier/tree/main/htb-incidents/rogue-one/
+  - name: "Tracer"
+    url: https://github.com/ElidioColonnaPXL/IncidentDossier/tree/main/htb-incidents/tracer/
+  - name: "Trojan"
+    url: https://github.com/ElidioColonnaPXL/IncidentDossier/tree/main/htb-incidents/trojan/
+  - name: "Unit42"
+    url: https://github.com/ElidioColonnaPXL/IncidentDossier/tree/main/htb-incidents/unit42/
+wiki:
+  - name: "IDS, IPS, and Detection Engineering"
+    url: https://github.com/ElidioColonnaPXL/infosec-wiki/blob/main/categories/ids-ips-detection-engineering/README.md
+  - name: "Malware Analysis"
+    url: https://github.com/ElidioColonnaPXL/infosec-wiki/blob/main/categories/malware-analysis/README.md
+  - name: "Digital Forensics and Incident Response"
+    url: https://github.com/ElidioColonnaPXL/infosec-wiki/blob/main/categories/dfir/README.md
+  - name: "SIEM and SOC Operations"
+    url: https://github.com/ElidioColonnaPXL/infosec-wiki/blob/main/categories/siem-soc/README.md
+  - name: "Network Security"
+    url: https://github.com/ElidioColonnaPXL/infosec-wiki/blob/main/categories/network-security/README.md
+  - name: "Windows and Active Directory"
+    url: https://github.com/ElidioColonnaPXL/infosec-wiki/blob/main/categories/windows-active-directory/README.md
+  - name: "Web and Application Security"
+    url: https://github.com/ElidioColonnaPXL/infosec-wiki/blob/main/categories/web-application-security/README.md
+  - name: "Offensive Security"
+    url: https://github.com/ElidioColonnaPXL/infosec-wiki/blob/main/categories/offensive-security/README.md
+  - name: "Fundamentals"
+    url: https://github.com/ElidioColonnaPXL/infosec-wiki/blob/main/categories/fundamentals/README.md
+  - name: "Cloud Security"
+    url: https://github.com/ElidioColonnaPXL/infosec-wiki/blob/main/categories/cloud-security/README.md
+  - name: "Artificial Intelligence"
+    url: https://github.com/ElidioColonnaPXL/infosec-wiki/blob/main/categories/artificial-intelligence/README.md
+foundry:
+  - name: "TSMSISrv or TSVIPSrv DLL loaded by svchost"
+    url: https://github.com/ElidioColonnaPXL/DetectionFoundry/tree/main/detections/windows/winnti-tsmsisrv-sideload/
+    posts: [/articles/tracking-winnti/]
+  - name: "Winnti RevivalStone rootkit string cluster"
+    url: https://github.com/ElidioColonnaPXL/DetectionFoundry/tree/main/detections/file/winnti-rootkit-string-cluster/
+    posts: [/articles/tracking-winnti/]
+  - name: "Discord DNS query from a Downloads or Temp directory"
+    url: https://github.com/ElidioColonnaPXL/DetectionFoundry/tree/main/detections/windows/discord-dns-from-user-dirs/
+    posts: [/articles/keydis/]
+  - name: "KeyDis keylogger string cluster"
+    url: https://github.com/ElidioColonnaPXL/DetectionFoundry/tree/main/detections/file/keydis-string-cluster/
+    posts: [/articles/keydis/]
+  - name: "Windows Script Host runs JavaScript from Downloads or Temp"
+    url: https://github.com/ElidioColonnaPXL/DetectionFoundry/tree/main/detections/windows/script-host-js-from-user-dirs/
+    posts: [/articles/deceptive-click-fakeupdates/]
+  - name: "Script host launches PowerShell that downloads and starts a file"
+    url: https://github.com/ElidioColonnaPXL/DetectionFoundry/tree/main/detections/windows/script-host-powershell-download-execute/
+    posts: [/articles/deceptive-click-fakeupdates/]
+  - name: "Kerberos service ticket requested with RC4 encryption"
+    url: https://github.com/ElidioColonnaPXL/DetectionFoundry/tree/main/detections/windows/kerberoasting-rc4-service-ticket/
+    posts: [/articles/deceptive-click-fakeupdates/]
+  - name: "Burst of empty PHP POST responses from one client"
+    url: https://github.com/ElidioColonnaPXL/DetectionFoundry/tree/main/detections/web/php-multipart-worker-exhaustion/
+    posts: [/articles/inside-php2shell-multipart-oom-reverse-shell/]
+  - name: "PHP memory exhausted during request startup"
+    url: https://github.com/ElidioColonnaPXL/DetectionFoundry/tree/main/detections/web/php-request-startup-oom/
+    posts: [/articles/inside-php2shell-multipart-oom-reverse-shell/]
+  - name: "Web server process or account starts a shell or network tool"
+    url: https://github.com/ElidioColonnaPXL/DetectionFoundry/tree/main/detections/linux/web-server-spawns-shell/
+    posts: [/articles/inside-php2shell-multipart-oom-reverse-shell/]
+  - name: "SSH password login to an account that has no password"
+    url: https://github.com/ElidioColonnaPXL/DetectionFoundry/tree/main/detections/linux/ssh-password-login-passwordless-account/
+    posts: [/articles/sshole-alpine-jumpbox-password-bypass/]
+  - name: "Suspicious process opens LSASS memory"
+    url: https://github.com/ElidioColonnaPXL/DetectionFoundry/tree/main/detections/windows/lsass-memory-access/
+  - name: "Scheduled task created to run from a user-writable folder"
+    url: https://github.com/ElidioColonnaPXL/DetectionFoundry/tree/main/detections/windows/schtasks-user-writable-path/
+  - name: "Drupal installer used on an installed site"
+    url: https://github.com/ElidioColonnaPXL/DetectionFoundry/tree/main/detections/web/drupal-installer-reinstall-attempt/
+sense:
+  - name: "SMS spam classifier"
+    url: https://github.com/ElidioColonnaPXL/GuardedSense/tree/main/models/email/sms-spam-naive-bayes
+    posts: [/articles/ham-or-spam-naive-bayes-sms-filter/]
+  - name: "Network anomaly detection"
+    url: https://github.com/ElidioColonnaPXL/GuardedSense/tree/main/models/network/nsl-kdd-random-forest
+    posts: [/articles/network-anomaly-detection/]
+  - name: "Malware family classifier"
+    url: https://github.com/ElidioColonnaPXL/GuardedSense/tree/main/models/malware/malimg-resnet50-byteplots
+    posts: [/articles/seeing-malware-resnet50-byteplots/]
