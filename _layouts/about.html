@@ -1,0 +1,28 @@
+---
+layout: default
+---
+<main id="main" class="about" tabindex="-1">
+  <div class="about-stage">
+    <div class="about-side">
+      <header class="about-intro">
+        <h1>{{ page.title | escape }}</h1>
+        {{ page.intro | markdownify }}
+      </header>
+      <div class="about-projects" aria-live="polite">
+        {%- for p in site.data.projects %}
+        <section class="about-project" data-project="{{ p.id }}">
+          <h2 class="about-project__name">
+            {%- if p.title %}{% include project-logo.html src=p.title class="about-project__title" alt=p.name %}
+            {%- else %}{% include project-logo.html src=p.mark class="about-project__mark" alt="" %}<span>{{ p.name }}</span>{% endif -%}
+          </h2>
+          <p class="about-project__tag">{{ p.tag }}</p>
+          <p>{{ p.summary | escape }}</p>
+          <a href="{{ p.repo }}">View {{ p.name }} on GitHub</a>
+        </section>
+        {%- endfor %}
+      </div>
+    </div>
+    {% include vault-graph.html %}
+  </div>
+  <div class="tgk-shell about-body prose">{{ content }}</div>
+</main>

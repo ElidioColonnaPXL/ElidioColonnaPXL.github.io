@@ -1,0 +1,196 @@
+{% comment %}
+  The project graph on the About page. Nodes are plain links written here from
+  _data/projects.yml, _data/about_graph.yml and the posts; the script places them.
+  data-links holds the ids or permalinks a node is connected to.
+{% endcomment %}
+<nav class="vault" aria-label="Projects and articles" hidden>
+  <svg class="vault__wires" aria-hidden="true"></svg>
+  <a class="vault__node vault__node--hub" data-id="hub" data-group="hub" href="{{ '/' | relative_url }}"><span class="vault__body"><img class="vault__avatar" src="{{ '/assets/images/about/avatar.webp' | relative_url }}" alt="" draggable="false"></span><b>{{ site.title | escape }}</b></a>
+  {%- for p in site.data.projects %}
+  <a class="vault__node vault__node--project" data-id="{{ p.id }}" data-group="{{ p.id }}" data-links="hub {{ p.related | join: ' ' }}" href="{{ p.repo }}"><span class="vault__body">{% include project-logo.html src=p.mark class="vault__mark" alt="" %}</span><b>{{ p.name }}</b></a>
+  {%- endfor %}
+  {%- for post in site.posts reversed %}
+  <a class="vault__node vault__node--leaf" data-id="{{ post.url }}" data-group="article" data-links="hub" href="{{ post.url | relative_url }}" tabindex="-1"><i></i><b>{{ post.title | escape }}</b></a>
+  {%- endfor %}
+  {%- for p in site.data.projects %}
+  {%- for n in site.data.about_graph[p.id] %}
+  <a class="vault__node vault__node--leaf" data-id="{{ p.id }}-{{ forloop.index }}" data-group="{{ p.id }}" data-links="{{ p.id }} {{ n.posts | join: ' ' }}" href="{{ n.url }}" tabindex="-1"><i></i><b>{{ n.name | escape }}</b></a>
+  {%- endfor %}
+  {%- endfor %}
+</nav>
+<script>
+(function () {
+  var root = document.querySelector('.vault');
+  var stage = root.parentNode;
+  var cards = [].slice.call(document.querySelectorAll('.about-project'));
+  var small = matchMedia('(max-width: 60em)');
+  var calm = matchMedia('(prefers-reduced-motion: reduce)');
+
+  /* Where the big nodes sit, as a share of the graph's width and height. The small
+     ones find their own place around them. A project without a spot joins the ring. */
+  var SPOTS = {
+    wide: { hub: [.655, .47], pentasoc: [.47, .21], dossier: [.475, .74], wiki: [.87, .24], foundry: [.86, .71], sense: [.67, .82] },
+    small: { hub: [.5, .47], pentasoc: [.23, .17], dossier: [.23, .72], wiki: [.76, .18], foundry: [.75, .68], sense: [.49, .87] }
+  };
+
+  stage.classList.add('has-graph');
+  root.hidden = false;
+
+  var svg = root.querySelector('svg');
+  var nodes = [].map.call(root.querySelectorAll('.vault__node'), function (el) {
+    return { el: el, id: el.dataset.id, group: el.dataset.group, leaf: el.classList.contains('vault__node--leaf'), project: el.classList.contains('vault__node--project'), label: el.textContent.trim(), near: {} };
+  });
+  var byId = {};
+  nodes.forEach(function (n) { byId[n.id] = n; n.near[n.id] = true; });
+  var links = [];
+  nodes.forEach(function (n) {
+    (n.el.dataset.links || '').split(/\s+/).forEach(function (id) {
+      var other = byId[id];
+      if (!other) return;
+      var line = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+      svg.appendChild(line);
+      links.push({ a: other, b: n, el: line });
+      n.near[id] = other.near[n.id] = true;
+    });
+  });
+
+  var W, H, left, scale, drag = null, moved = false, heat = 0, frame = 0, picked = null;
+
+  function step(alpha) {
+    links.forEach(function (l) {
+      if (!l.a.leaf && !l.b.leaf) return;
+      var own = !l.a.leaf && (l.a.id === l.b.group || l.a.id === 'hub');
+      var big = l.a.leaf ? l.b : l.a;
+      var want = big.leaf ? 60 * scale : big.size / 2 + (big.id === 'hub' ? 62 : 44) * scale;
+      var dx = l.b.x - l.a.x, dy = l.b.y - l.a.y, d = Math.hypot(dx, dy) || 1;
+      var f = (d - want) / d * alpha * (own ? .22 : .035);
+      if (l.a.leaf) { l.a.vx += dx * f; l.a.vy += dy * f; }
+      if (l.b.leaf) { l.b.vx -= dx * f; l.b.vy -= dy * f; }
+    });
+    for (var i = 0; i < nodes.length; i++) for (var j = i + 1; j < nodes.length; j++) {
+      var a = nodes[i], b = nodes[j], x = b.x - a.x, y = b.y - a.y, dist = Math.hypot(x, y) || .1;
+      if (dist > 190) continue;
+      var push = alpha * 360 * scale * scale / (dist * dist), overlap = a.room + b.room - dist;
+      if (overlap > 0) push += overlap / dist * .35;
+      var wa = a.leaf ? 1 : .04, wb = b.leaf ? 1 : .04;
+      a.vx -= x * push * wa; a.vy -= y * push * wa; b.vx += x * push * wb; b.vy += y * push * wb;
+    }
+    nodes.forEach(function (n) {
+      if (n.held) { n.x = n.held[0]; n.y = n.held[1]; n.vx = n.vy = 0; return; }
+      if (!n.leaf) { n.vx += (n.homeX - n.x) * .09; n.vy += (n.homeY - n.y) * .09; }
+      n.vx *= .62; n.vy *= .62; n.x += n.vx; n.y += n.vy;
+      if (n.leaf) nodes.forEach(function (q) { /* stay clear of the names under the logos */
+        if (q.leaf) return;
+        var lx = Math.abs(n.x - q.x), ly = n.y - (q.y + q.size / 2 + 15);
+        if (lx < q.label.length * 3.9 + 8 && Math.abs(ly) < 15) n.y += (ly < 0 && lx < q.size / 2 ? 1 : ly < 0 ? -1 : 1) * (15 - Math.abs(ly)) * .5;
+      });
+      var m = n.size / 2 + 8;
+      n.x = Math.max(left + m, Math.min(W - m, n.x));
+      n.y = Math.max(m, Math.min(H - m - (n.leaf ? 14 : 22), n.y));
+    });
+  }
+
+  /* open: 0 has every node on the hub, 1 is the settled graph */
+  function draw(open) {
+    var c = byId.hub;
+    nodes.forEach(function (n) {
+      n.px = c.x + (n.x - c.x) * open; n.py = c.y + (n.y - c.y) * open;
+      n.el.style.transform = 'translate(' + n.px.toFixed(1) + 'px,' + n.py.toFixed(1) + 'px)';
+    });
+    links.forEach(function (l) {
+      l.el.setAttribute('x1', l.a.px); l.el.setAttribute('y1', l.a.py);
+      l.el.setAttribute('x2', l.b.px); l.el.setAttribute('y2', l.b.py);
+    });
+  }
+
+  function layout() {
+    W = root.clientWidth; H = root.clientHeight;
+    scale = small.matches ? .4 : 1;
+    left = small.matches ? 14 : document.querySelector('.about-side').getBoundingClientRect().right - root.getBoundingClientRect().left + 32;
+    var spots = SPOTS[small.matches ? 'small' : 'wide'], big = small.matches ? 62 : Math.min(112, Math.max(88, W * .078)), ring = 0;
+    nodes.forEach(function (n) {
+      n.size = n.project ? big : n.id === 'hub' ? big * .8 : (n.group === 'article' ? 13 : 10) * (small.matches ? .7 : 1);
+      n.room = n.size / 2 + (n.leaf ? 5 : 14) * scale; n.vx = n.vy = 0; n.held = null;
+      n.el.style.setProperty('--size', n.size + 'px');
+      if (n.leaf) return;
+      var s = spots[n.id] || [spots.hub[0] + .02 * ++ring, .1];
+      n.x = n.homeX = s[0] * W; n.y = n.homeY = s[1] * H;
+    });
+    nodes.forEach(function (n, i) {
+      if (!n.leaf) return;
+      var p = byId[n.group] || byId.hub;
+      n.x = p.x + Math.cos(i * 2.39996) * big; n.y = p.y + Math.sin(i * 2.39996) * big;
+    });
+    for (var i = 0; i < 400; i++) step(Math.max(.05, 1 - i / 340));
+    nodes.forEach(function (n) {
+      n.el.classList.toggle('vault__node--right', n.leaf && n.x > W - 190);
+      n.el.classList.toggle('vault__node--left', n.leaf && n.x < left + 150);
+    });
+  }
+
+  function focus(id) {
+    var n = byId[id];
+    root.classList.toggle('is-focused', !!n);
+    if (n) root.style.setProperty('--focus', getComputedStyle(n.el).getPropertyValue('--node'));
+    nodes.forEach(function (m) { m.el.classList.toggle('is-on', !!n && !!n.near[m.id]); m.el.classList.toggle('is-hot', m === n); });
+    links.forEach(function (l) { l.el.classList.toggle('is-on', l.a === n || l.b === n); });
+  }
+  function show(id) { cards.forEach(function (c) { c.hidden = c.dataset.project !== id; }); }
+  function rest() { focus(picked); }
+  function tick() {
+    step(.5); draw(1);
+    heat = drag ? 1 : heat * .95;
+    frame = heat > .02 ? requestAnimationFrame(tick) : 0;
+  }
+
+  nodes.forEach(function (n) {
+    function enter() { if (drag) return; focus(n.id); if (n.project) show(n.id); }
+    n.el.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') enter(); });
+    n.el.addEventListener('pointerleave', function () { if (!drag) rest(); });
+    n.el.addEventListener('focus', function () { if (n.el.matches(':focus-visible')) enter(); });
+    n.el.addEventListener('blur', rest);
+    n.el.addEventListener('dragstart', function (e) { e.preventDefault(); });
+    n.el.addEventListener('pointerdown', function (e) {
+      moved = false;
+      if (e.pointerType !== 'mouse' || e.button || small.matches || calm.matches) return;
+      drag = { node: n, x: e.clientX, y: e.clientY };
+      n.el.setPointerCapture(e.pointerId);
+    });
+    n.el.addEventListener('pointermove', function (e) {
+      if (!drag || drag.node !== n || (!moved && Math.hypot(e.clientX - drag.x, e.clientY - drag.y) < 5)) return;
+      moved = true;
+      var r = root.getBoundingClientRect();
+      n.held = [e.clientX - r.left, e.clientY - r.top];
+      if (!frame) frame = requestAnimationFrame(tick);
+    });
+    function drop() { if (!drag || drag.node !== n) return; drag = null; n.held = null; heat = 1; rest(); }
+    n.el.addEventListener('pointerup', drop);
+    n.el.addEventListener('pointercancel', drop);
+    n.el.addEventListener('click', function (e) {
+      if (moved) { e.preventDefault(); moved = false; return; }
+      /* on a phone there is no hover, so a tap opens the project's panel, which has the link */
+      if (n.project && small.matches) { e.preventDefault(); picked = n.id; show(n.id); rest(); }
+    });
+  });
+
+  show(cards[0].dataset.project);
+  layout();
+  if (small.matches || calm.matches) draw(1);
+  else {
+    var start = 0;
+    draw(0);
+    requestAnimationFrame(function unfold(t) {
+      if (frame) return;
+      start = start || t;
+      var u = Math.min(1, (t - start) / 1100);
+      draw(1 - Math.pow(1 - u, 4));
+      if (u < 1) requestAnimationFrame(unfold);
+    });
+  }
+  var timer;
+  addEventListener('resize', function () {
+    clearTimeout(timer);
+    timer = setTimeout(function () { if (root.clientWidth !== W || root.clientHeight !== H) { picked = null; rest(); layout(); draw(1); } }, 150);
+  });
+}());
+</script>
