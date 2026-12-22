@@ -284,7 +284,7 @@ a.badge--ships:hover { background: var(--color-accent-hover); color: var(--color
 .about-project__mark { display: block; width: 4rem; height: 4rem; object-fit: contain; }
 .about-project p { margin: 0 0 var(--space-md); color: var(--color-ink-2); font-size: .9688rem; line-height: 1.5; }
 .about-project p.about-project__tag { margin-bottom: var(--space-xs); color: var(--color-muted); font-size: .875rem; font-weight: 500; }
-.about-project a { font-size: .9375rem; font-weight: 500; }
+.about-project a { margin-right: var(--space-md); font-size: .9375rem; font-weight: 500; }
 .about-stage.has-graph { min-height: max(41rem, min(49rem, 100vh - 4.125rem)); }
 .has-graph .about-side { position: absolute; z-index: 1; inset: 0 auto auto max(2rem, calc(50% - var(--shell) / 2)); width: 21rem; margin: 0; }
 .about-body { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-2xl) var(--space-4xl); padding-block: var(--space-3xl) var(--space-4xl); }
