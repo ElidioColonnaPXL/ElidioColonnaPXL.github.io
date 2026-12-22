@@ -7,7 +7,7 @@
   <svg class="vault__wires" aria-hidden="true"></svg>
   <a class="vault__node vault__node--hub" data-id="hub" data-group="hub" href="{{ '/' | relative_url }}"><span class="vault__body"><img class="vault__avatar" src="{{ '/assets/images/about/avatar.webp' | relative_url }}" alt="" draggable="false"></span><b>{{ site.title | escape }}</b></a>
   {%- for p in site.data.projects %}
-  <a class="vault__node vault__node--project" data-id="{{ p.id }}" data-group="{{ p.id }}" data-links="hub {{ p.related | join: ' ' }}" href="{{ p.repo }}"><span class="vault__body">{% include project-logo.html src=p.mark class="vault__mark" alt="" %}</span><b>{{ p.name }}</b></a>
+  <a class="vault__node vault__node--project" data-id="{{ p.id }}" data-group="{{ p.id }}" data-links="hub {{ p.related | join: ' ' }}" href="{% if p.article %}{{ p.article | relative_url }}{% else %}{{ p.repo }}{% endif %}"><span class="vault__body">{% include project-logo.html src=p.mark class="vault__mark" alt="" %}</span><b>{{ p.name }}</b></a>
   {%- endfor %}
   {%- for post in site.posts reversed %}
   <a class="vault__node vault__node--leaf" data-id="{{ post.url }}" data-group="article" data-links="hub" href="{{ post.url | relative_url }}" tabindex="-1"><i></i><b>{{ post.title | escape }}</b></a>

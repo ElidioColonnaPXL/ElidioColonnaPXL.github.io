@@ -3,10 +3,12 @@
 # mark: the symbol in the graph. title: optional logo with the name in it, used in
 # the project panel; without one the panel shows the mark and the name as text.
 # Both can be a single path, or a dark/light pair.
+# article: optional permalink. The graph then opens this article instead of the repo.
 # related: ids of projects or permalinks of articles this project is linked to.
 - id: pentasoc
   name: PentaSOC
   repo: https://github.com/ElidioColonnaPXL/PentaSOC
+  article: /articles/inside-pentasoc/
   mark: /assets/images/about/logos/pentasoc-mark.webp
   related: [/articles/inside-pentasoc/]
   tag: Homelab

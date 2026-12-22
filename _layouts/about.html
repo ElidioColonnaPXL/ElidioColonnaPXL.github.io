@@ -17,7 +17,8 @@ layout: default
           </h2>
           <p class="about-project__tag">{{ p.tag }}</p>
           <p>{{ p.summary | escape }}</p>
-          <a href="{{ p.repo }}">View {{ p.name }} on GitHub</a>
+          {% if p.article %}<a href="{{ p.article | relative_url }}">Read the {{ p.name }} article</a>{% endif %}
+          <a href="{{ p.repo }}">View {% unless p.article %}{{ p.name }} {% endunless %}on GitHub</a>
         </section>
         {%- endfor %}
       </div>
